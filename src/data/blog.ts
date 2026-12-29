@@ -21,6 +21,1239 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    "title": "How to Update Your iOS App for Apple's April 2027 SDK Requirements",
+    "slug": "update-ios-app-ios-27-sdk-2027",
+    "description": "Prepare your existing iPhone app for Apple's April 2027 iOS 27 SDK requirement. Learn what to update, test, and check before submitting.",
+    "category": "App Store Launch",
+    "coverImage": "/blog-covers/update-ios-app-ios-27-sdk-2027.svg",
+    "publishedAt": "2026-12-29",
+    "readingTime": "6 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Your iPhone app is already live, customers are using it, and you have not touched the code for a year. Then you discover that the tools used to build your next update may no longer meet Apple's submission requirements."
+      },
+      {
+        "type": "paragraph",
+        "text": "That is not necessarily a reason to rebuild the app. But it is a good reason to check the existing project before a routine bug fix becomes a release emergency."
+      },
+      {
+        "type": "heading",
+        "text": "What changes in April 2027?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple has announced that beginning in April 2027, new iOS and iPadOS uploads to App Store Connect must use SDK version 27 or newer. The minimum supported iOS version for those submissions is iOS 15. Apple's [official submission guidance](https://developer.apple.com/app-store/submitting/) sets out both requirements. At the time of writing, it specifies April rather than a particular day."
+      },
+      {
+        "type": "paragraph",
+        "text": "There are two different settings involved:"
+      },
+      {
+        "type": "table",
+        "header": [
+          "Setting",
+          "What it means for your app"
+        ],
+        "rows": [
+          [
+            "Build SDK",
+            "The version of Apple's development libraries used to compile your app."
+          ],
+          [
+            "Deployment target",
+            "The oldest operating system the resulting app supports."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Compiling against iOS 27 does not mean that every customer needs iOS 27. You can still support older versions allowed by Apple, provided your app and dependencies work with them. If your present deployment target is iOS 13 or 14, however, it will need to be raised for the upcoming requirement."
+      },
+      {
+        "type": "paragraph",
+        "text": "The change governs uploads. It does not automatically remove every previously published app that was built with an older SDK. Other App Store policies can still affect availability independently."
+      },
+      {
+        "type": "heading",
+        "text": "Start with a codebase review, not an upgrade button"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before changing anything, establish what you actually have. An existing app may use native Swift or Objective-C, Flutter, React Native, or another cross-platform framework. Each has a different set of dependencies and release settings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask your developer to document:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Which source repository and commit correspond to the latest published version.",
+          "The last working Xcode version, current SDK, and deployment target.",
+          "The app's framework, dependency versions, and any abandoned plugins.",
+          "Whether the project currently builds in a clean environment.",
+          "Who controls the App Store Connect listing, signing configuration, backend, and third-party accounts.",
+          "Whether the required Mac and build environment can run the chosen toolchain."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "[Xcode compatibility tables](https://developer.apple.com/xcode/system-requirements/) and Apple's [Xcode 27 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes) describe the supported tools and platforms. Xcode 27 runs on Apple silicon Macs, and its on-device debugging support starts at iOS 17. Plan the test setup accordingly if you intend to retain iOS 15 or 16 compatibility."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you do not have access to the source code or the previous developer has disappeared, first follow this [unfinished mobile app takeover checklist](https://www.najmulmyself.com/blog/unfinished-mobile-app-takeover). Ownership and access problems need to be resolved before a reliable update can begin."
+      },
+      {
+        "type": "heading",
+        "text": "How to update the existing iOS app"
+      },
+      {
+        "type": "subheading",
+        "text": "1. Establish a clean baseline"
+      },
+      {
+        "type": "paragraph",
+        "text": "Create a separate migration branch, preserve the last known working version, and reproduce its build when possible. Record existing warnings and bugs separately. This gives you a way to distinguish problems introduced by the migration from problems that were already there."
+      },
+      {
+        "type": "subheading",
+        "text": "2. Update the toolchain and dependencies"
+      },
+      {
+        "type": "paragraph",
+        "text": "Choose a supported Xcode 27 release with a compatible macOS version. Update the app's SDK and minimum target, then work through compilation errors and incompatible dependencies. For Flutter or React Native projects, check the framework's own compatibility guidance and native iOS plugins before changing everything at once."
+      },
+      {
+        "type": "paragraph",
+        "text": "Avoid adding unrelated features during this stage. A smaller migration is easier to review and test than a rewrite mixed with new functionality."
+      },
+      {
+        "type": "subheading",
+        "text": "3. Check privacy and distribution configuration"
+      },
+      {
+        "type": "paragraph",
+        "text": "A successful compilation is not enough. Review signing, app identifiers, entitlements, notification environments, third-party libraries and the App Store privacy disclosures. Apple has [specific requirements for certain third-party SDKs](https://developer.apple.com/support/third-party-SDK-requirements/) and [privacy details](https://developer.apple.com/app-store/app-privacy-details/) that must reflect the app's actual behavior."
+      },
+      {
+        "type": "paragraph",
+        "text": "If dependency updates change what data the app collects, investigate those changes before declaring updated privacy information. Do not assume last year's declarations are still accurate."
+      },
+      {
+        "type": "subheading",
+        "text": "4. Test the upgrade as a customer would"
+      },
+      {
+        "type": "paragraph",
+        "text": "Test both clean installations and upgrades from the current public version. A new version must preserve the things users already care about, not simply open without crashing."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Check sign-in, logout, and existing account access.",
+          "Check saved data and local database migration.",
+          "Test purchasing, restoring purchases and existing subscription access if applicable.",
+          "Check notifications, permissions, deep links and critical backend requests.",
+          "Test the oldest supported iOS version and representative current devices, including the release build."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "An illustrative example: a subscription app may compile under the new SDK while its paywall fails because an updated dependency behaves differently. Test the purchase journey before considering the migration finished. If a build fails only outside Xcode, see [why iOS apps crash in TestFlight](https://www.najmulmyself.com/blog/ios-app-crashes-testflight)."
+      },
+      {
+        "type": "subheading",
+        "text": "5. Upload, verify, and release"
+      },
+      {
+        "type": "paragraph",
+        "text": "Upload a properly signed build under the existing app's listing using the steps in [Apple's build upload guide](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds). Test through TestFlight before submitting the update for review."
+      },
+      {
+        "type": "paragraph",
+        "text": "If appropriate, use [phased release](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases) to control automatic updates and monitor problems. Users can still manually install the update, so this is not a substitute for testing. Neither a successful upload nor an SDK-compliant build guarantees App Review approval."
+      },
+      {
+        "type": "heading",
+        "text": "Is it a small update or a larger migration?"
+      },
+      {
+        "type": "table",
+        "header": [
+          "Existing app situation",
+          "Likely next step"
+        ],
+        "rows": [
+          [
+            "Builds cleanly, dependencies maintained, already supports iOS 15+",
+            "Update SDK, test regression paths, submit."
+          ],
+          [
+            "Several outdated dependencies or abandoned plugins",
+            "Estimate replacement work and affected features before committing to a release date."
+          ],
+          [
+            "Missing source access, signing ownership, or a broken baseline",
+            "Resolve access and stabilize the project before promising an update."
+          ],
+          [
+            "Users rely on unsupported older iOS versions",
+            "Review version usage and establish a communication and compatibility plan."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The work may be straightforward or substantial depending on the project. A credible quote should follow a codebase review, not a promise based only on the App Store listing."
+      },
+      {
+        "type": "heading",
+        "text": "What should your developer deliver?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask for a migration summary, updated source code, a test report covering the critical user flows, a verified TestFlight build, and a record of remaining risks. Confirm who owns the release decision, where the source changes are committed, and whether review follow-up is included in the scope."
+      },
+      {
+        "type": "heading",
+        "text": "Need help preparing your existing app?"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your app has not been updated recently, or its developer is no longer available, you do not need to decide on a full rebuild before getting it assessed."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Contact me about your iOS app update](https://www.najmulmyself.com/#contact). Tell me the public App Store link (if available), the framework used, whether you have access to the source repository, and when you need the next release. Do not send passwords or signing keys in the initial message. We can establish what needs to change and what can stay as it is before deciding on a migration scope."
+      }
+    ]
+  },
+  {
+    "title": "Push Notifications Not Working in TestFlight? How to Fix Them",
+    "slug": "push-notifications-not-working-testflight",
+    "description": "Push notifications working in development but failing in TestFlight? Diagnose APNs, Firebase, device registration and release-build settings before launch.",
+    "category": "App Store Launch",
+    "coverImage": "/blog-covers/push-notifications-not-working-testflight.svg",
+    "publishedAt": "2026-12-29",
+    "readingTime": "6 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Your iPhone app receives notifications when you run it from Xcode. You upload the same app to TestFlight, invite your testers, and suddenly nothing arrives."
+      },
+      {
+        "type": "paragraph",
+        "text": "If notifications are essential to your product, this can put your entire launch at risk. A messaging app, appointment booking service or delivery platform cannot simply ignore broken alerts."
+      },
+      {
+        "type": "paragraph",
+        "text": "The good news is that you do not necessarily need to rebuild your notification system. First, identify whether the failure is happening in the app, its production configuration, your notification provider or the way iOS displays the message."
+      },
+      {
+        "type": "heading",
+        "text": "Why push notifications work in development but not TestFlight"
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple Push Notification service (APNs) has separate development and production environments."
+      },
+      {
+        "type": "paragraph",
+        "text": "A typical development build installed through Xcode uses the development environment. TestFlight distribution normally uses the production environment, even though the app is still being tested."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple explains these defaults in its [APS Environment Entitlement documentation](https://developer.apple.com/documentation/bundleresources/entitlements/aps-environment)."
+      },
+      {
+        "type": "paragraph",
+        "text": "This distinction matters because the signed application, notification provider and device registration must work together. Successfully sending a notification to a development installation does not establish that the TestFlight installation is correctly configured."
+      },
+      {
+        "type": "paragraph",
+        "text": "The first thing to investigate is what changes between the working development build and the failing distribution build."
+      },
+      {
+        "type": "heading",
+        "text": "1. Confirm the problem with a controlled test"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before changing any code, ask your developer to reproduce the issue on a physical iPhone."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Record the TestFlight version and build number.",
+          "Confirm the app has been opened and the notification settings are correct.",
+          "Use a dedicated test account and send a simple visible alert to that installation only.",
+          "Check whether the alert arrives with the app in the background.",
+          "Repeat with the app open.",
+          "Record the provider's response, the time of the test and the result."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not send experimental messages to all your existing customers. A single test installation is enough to start narrowing down the failure."
+      },
+      {
+        "type": "paragraph",
+        "text": "Also, make sure you are testing a remote push notification rather than an alert scheduled locally on the phone. The latter can work without proving that your server can deliver a push."
+      },
+      {
+        "type": "heading",
+        "text": "2. Check the production APNs configuration"
+      },
+      {
+        "type": "paragraph",
+        "text": "Your developer should inspect the signed archive associated with the exact TestFlight build rather than rely solely on the settings displayed in the Xcode project."
+      },
+      {
+        "type": "paragraph",
+        "text": "Look for these details:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Push Notifications capability is enabled for the intended application.",
+          "The app's signed **aps-environment** entitlement has the expected production value.",
+          "The app's bundle identifier matches its Apple Developer and notification-provider configuration.",
+          "The server is using appropriate production APNs configuration and valid authentication credentials."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's guide to [registering your app with APNs](https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns) explains how the application receives a device token and how missing signing capabilities can prevent registration."
+      },
+      {
+        "type": "paragraph",
+        "text": "Avoid revoking existing certificates or authentication keys as a first troubleshooting step. Other live apps and services may depend on those credentials."
+      },
+      {
+        "type": "heading",
+        "text": "3. Check Firebase or your notification backend"
+      },
+      {
+        "type": "paragraph",
+        "text": "Many Flutter and native iOS apps use Firebase Cloud Messaging (FCM) to send notifications. Firebase still relies on APNs for delivery to Apple devices."
+      },
+      {
+        "type": "paragraph",
+        "text": "For these apps, the diagnosis should include the Firebase project, Apple app configuration and APNs credentials, as well as the registration information associated with the current installation."
+      },
+      {
+        "type": "paragraph",
+        "text": "A correct Firebase configuration for a development build does not automatically prove that the production build uses the same intended project."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the application uses FCM, ask the developer to:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Confirm that the production app connects to the intended Firebase project.",
+          "Verify that Firebase has the appropriate APNs authentication configuration.",
+          "Check that the running application obtains its APNs token before dependent FCM requests.",
+          "Confirm that the backend has the current messaging registration for the particular TestFlight installation."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Consult Firebase's official [Flutter messaging setup guide](https://firebase.google.com/docs/cloud-messaging/flutter/get-started) for the registration process. Firebase is transitioning from legacy messaging tokens to an installation-ID-based registration system, so the implementation should match the SDK and registration approach actually used by your project. Its [registration management guidance](https://firebase.google.com/docs/cloud-messaging/manage-tokens) explains why outdated registrations can cause delivery failures."
+      },
+      {
+        "type": "heading",
+        "text": "4. Read the notification provider's response"
+      },
+      {
+        "type": "paragraph",
+        "text": "When your backend sends a notification, it should retain an appropriately redacted record of whether the provider accepted or rejected the request."
+      },
+      {
+        "type": "paragraph",
+        "text": "For direct APNs delivery, Apple provides error codes that help narrow down problems with the request, credentials or device registration. Firebase also provides detailed messaging errors."
+      },
+      {
+        "type": "table",
+        "header": [
+          "Symptom",
+          "What to investigate"
+        ],
+        "rows": [
+          [
+            "**BadDeviceToken**",
+            "Device token validity and the environment used to send the notification"
+          ],
+          [
+            "**DeviceTokenNotForTopic**",
+            "Whether the token belongs to the intended app or topic"
+          ],
+          [
+            "**Unregistered**",
+            "Whether the stored device registration remains valid"
+          ],
+          [
+            "Firebase credential error",
+            "Provider authentication and the associated project"
+          ],
+          [
+            "Provider accepts the message, but no alert appears",
+            "Device settings, presentation behavior and whether delivery actually occurred"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "These are diagnostic starting points, not guaranteed fixes. Check the exact error against [Apple's APNs response guidance](https://developer.apple.com/documentation/usernotifications/handling-notification-responses-from-apns) or [Firebase's messaging error reference](https://firebase.google.com/docs/cloud-messaging/error-codes)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple also provides a [Push Notification Console](https://developer.apple.com/documentation/usernotifications/testing-notifications-using-the-push-notification-console) for targeted testing. Your developer can use it where appropriate to help distinguish provider problems from app configuration issues."
+      },
+      {
+        "type": "heading",
+        "text": "5. Separate notification delivery from display"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sometimes the push reaches the phone, but the user never sees the banner they expect."
+      },
+      {
+        "type": "paragraph",
+        "text": "There are several reasons this can happen. Notification permission may be disabled, notifications may appear quietly in Notification Center, or the app may handle messages differently when it is open."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, Firebase documents that a notification received by a Flutter app in the foreground does not display a visible notification by default. Foreground presentation needs to be configured appropriately."
+      },
+      {
+        "type": "paragraph",
+        "text": "Read [Firebase's Flutter message handling documentation](https://firebase.google.com/docs/cloud-messaging/flutter/receive-messages) and [Apple's notification permission guidance](https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications)."
+      },
+      {
+        "type": "paragraph",
+        "text": "If a notification appears but tapping it opens the wrong screen, investigate notification navigation separately. That is not the same as the notification failing to arrive."
+      },
+      {
+        "type": "heading",
+        "text": "What to send a developer before asking for a fix"
+      },
+      {
+        "type": "paragraph",
+        "text": "You do not need to understand every notification API to prepare a useful handoff. Start with this information:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Whether the app uses Swift, Flutter, React Native or another framework.",
+          "The version and TestFlight build number that fails.",
+          "The iPhone model and iOS version.",
+          "Whether notifications work in development, TestFlight or the live App Store version.",
+          "Which notification provider the app uses.",
+          "A short description of the test and redacted error messages."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Never publish private APNs keys, service account credentials, full device tokens or production customer data in a support ticket."
+      },
+      {
+        "type": "heading",
+        "text": "Need help getting your iOS app ready for release?"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your notifications stop working after a TestFlight upload, a focused release-build diagnosis may be more useful than a complete rewrite."
+      },
+      {
+        "type": "paragraph",
+        "text": "I can help investigate your existing mobile app, identify the failing part of the notification workflow and scope the changes needed for a reliable release. The next step is to verify a corrected build on real devices before submitting it to the App Store."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Discuss your TestFlight notification issue](https://www.najmulmyself.com/#contact)."
+      },
+      {
+        "type": "paragraph",
+        "text": "If your app has other release problems, you may also find these useful:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "[iOS app crashes in TestFlight but works in Xcode](https://www.najmulmyself.com/blog/ios-app-crashes-testflight)",
+          "[RevenueCat offerings empty in TestFlight](https://www.najmulmyself.com/blog/revenuecat-offerings-empty-testflight)",
+          "[Taking over an unfinished mobile app](https://www.najmulmyself.com/blog/unfinished-mobile-app-takeover)"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "App Store Rejection Guideline 4.8: How to Fix Login Services",
+    "slug": "app-store-rejection-guideline-4-8",
+    "description": "Learn why Apple rejects apps under Guideline 4.8, when Sign in with Apple is needed, and how to fix authentication without disrupting existing users.",
+    "category": "App Store Launch",
+    "coverImage": "/blog-covers/app-store-rejection-guideline-4-8.svg",
+    "publishedAt": "2026-12-29",
+    "readingTime": "6 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Your iOS app is ready to launch. Google login works, the backend is connected, and your TestFlight users can access their accounts. Then Apple rejects your submission under Guideline 4.8."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before asking your developer to rebuild the entire authentication system, identify exactly why Apple rejected the app. The right fix may involve adding a login option, correcting the existing implementation, or explaining why an exception applies."
+      },
+      {
+        "type": "heading",
+        "text": "What does App Store Guideline 4.8 mean?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/#login-services) address apps that use external or social authentication providers for their main user accounts."
+      },
+      {
+        "type": "paragraph",
+        "text": "When the rule applies, the app needs an equivalent authentication choice that:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Requests no personal information beyond name and email.",
+          "Gives users the choice of concealing their actual email address during registration.",
+          "Does not gather their app activity for advertising without permission."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Sign in with Apple is a common way to satisfy these requirements. However, Apple does not universally require every iOS app to implement it. The current wording allows another authentication service that meets the criteria."
+      },
+      {
+        "type": "paragraph",
+        "text": "A normal email-and-password form may not meet those criteria if it requires users to reveal their actual email address."
+      },
+      {
+        "type": "heading",
+        "text": "Does my app need Sign in with Apple?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start by identifying how users access their primary accounts."
+      },
+      {
+        "type": "table",
+        "header": [
+          "Your current authentication",
+          "Recommended next step"
+        ],
+        "rows": [
+          [
+            "Google login only",
+            "Provide an equivalent privacy-preserving login choice."
+          ],
+          [
+            "Google login and standard email registration",
+            "Check the alternative against all three privacy requirements."
+          ],
+          [
+            "Your company's own email-and-password system exclusively",
+            "Check whether Apple's own-account exception applies."
+          ],
+          [
+            "Apple login is implemented but fails",
+            "Diagnose the submitted build and backend integration."
+          ],
+          [
+            "Existing employee or school accounts",
+            "Determine whether the organizational-account exception applies."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple also outlines exceptions covering certain alternative marketplace accounts, government or industry-backed identity systems, and clients that require a particular external account to access the user's existing content."
+      },
+      {
+        "type": "paragraph",
+        "text": "A business app is not automatically exempt just because businesses use it. Its authentication model matters."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you believe your app qualifies for an exception, explain the actual account requirements to App Review rather than adding unnecessary authentication features."
+      },
+      {
+        "type": "heading",
+        "text": "How to fix a Guideline 4.8 rejection"
+      },
+      {
+        "type": "subheading",
+        "text": "1. Review the existing login flow"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask your developer to map every authentication option shown to a new user, including registration, returning-user access and any login page embedded from your website."
+      },
+      {
+        "type": "paragraph",
+        "text": "Determine whether Apple login is already configured, whether the reviewer can reach it, and whether successful authentication grants access to the same core features as other login methods."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the equivalent option is difficult to find or requires an additional social account, investigate whether users actually have an equivalent choice."
+      },
+      {
+        "type": "subheading",
+        "text": "2. Implement the missing authentication option"
+      },
+      {
+        "type": "paragraph",
+        "text": "Adding a button alone is not enough. A functional Sign in with Apple integration typically requires:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "An appropriate app capability and signing configuration.",
+          "A correctly implemented authentication request.",
+          "Secure verification of authentication credentials by the backend.",
+          "A reliable connection between the authenticated identity and your app's account database."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple provides implementation guidance in its [Sign in with Apple configuration documentation](https://developer.apple.com/documentation/xcode/configuring-sign-in-with-apple) and [authentication documentation](https://developer.apple.com/documentation/signinwithapple/authenticating-users-with-sign-in-with-apple)."
+      },
+      {
+        "type": "paragraph",
+        "text": "If your app uses Flutter, React Native or a native iOS project, your developer should assess the existing authentication framework before choosing the implementation."
+      },
+      {
+        "type": "subheading",
+        "text": "3. Protect existing user accounts"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine your fitness app already has paying users who originally registered with Google. A returning customer chooses Apple login during the next release and hides their email address."
+      },
+      {
+        "type": "paragraph",
+        "text": "If your backend identifies customers only by matching their email addresses, it might create a second account rather than recognize the existing customer. Their saved workouts or subscription access might then appear missing."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is an illustrative scenario, not a reason to automatically merge accounts. Access to an existing account must be verified before linking another login method."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask your developer to test account creation, returning-user authentication, explicit account linking, and access to previously saved data. For subscription apps, verify purchase restoration as well."
+      },
+      {
+        "type": "subheading",
+        "text": "4. Check private email addresses"
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple users can choose an email forwarding address instead of revealing their actual address."
+      },
+      {
+        "type": "paragraph",
+        "text": "An authentication integration can appear successful while the account system or email provider quietly rejects that address. Apple now supports the private.icloud.com relay domain in addition to the existing privaterelay.appleid.com domain. Review the [official domain announcement](https://developer.apple.com/news?id=1ptvdtcm)."
+      },
+      {
+        "type": "paragraph",
+        "text": "If your product sends important account-related emails, follow Apple's [private email relay configuration guide](https://developer.apple.com/help/account/capabilities/configure-private-email-relay-service/) and test actual email delivery."
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not require customers to reveal their real email simply because your backend struggles to handle the private address."
+      },
+      {
+        "type": "heading",
+        "text": "Test the corrected App Store build"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before resubmission, install the intended release build using TestFlight on a physical iPhone."
+      },
+      {
+        "type": "paragraph",
+        "text": "Use this checklist:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "A new user can register using the equivalent login option.",
+          "A returning user can sign in without creating an unintended duplicate account.",
+          "Choosing a private email address does not block registration.",
+          "Canceling the login prompt returns the user to a usable screen.",
+          "The backend remains available and authentication works against the intended environment.",
+          "Existing account data and paid access remain available to the correct customer.",
+          "The reviewer can reach the login screen using the provided instructions.",
+          "Privacy disclosures and account-deletion functionality reflect the actual implementation."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Account deletion is a separate requirement under Apple's privacy guidelines, so avoid treating the login fix as a complete review of every other submission requirement."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the release build crashes before authentication can complete, see my guide to [iOS apps that crash in TestFlight](https://www.najmulmyself.com/blog/ios-app-crashes-testflight)."
+      },
+      {
+        "type": "heading",
+        "text": "How to reply to Apple App Review"
+      },
+      {
+        "type": "paragraph",
+        "text": "Once the issue is genuinely resolved, respond in App Store Connect with a concise description of the correction. If the binary changed, upload and submit the corrected build."
+      },
+      {
+        "type": "paragraph",
+        "text": "Here is an example response for a completed Sign in with Apple implementation. Adapt it to what your team actually changed and tested:"
+      },
+      {
+        "type": "quote",
+        "paragraphs": [
+          "Hello App Review, we have added Sign in with Apple as an equivalent authentication option. It is available on the initial account screen alongside our existing login methods. The updated build supports Apple's private email option, account creation and returning-user access. The revised login flow is available in build [number]. Thank you for reviewing our updated submission."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For other rejection circumstances, use Apple's [App Review messaging instructions](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/reply-to-app-review-messages) to describe the correction or explain a relevant exception."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple determines whether the submission meets its requirements. A corrected implementation does not guarantee approval."
+      },
+      {
+        "type": "heading",
+        "text": "Need someone to fix your rejected iOS app?"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your developer has left, your Apple login fails in TestFlight, or you are unsure what needs to change, [contact me about your app](https://www.najmulmyself.com/#contact)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Start by sharing the redacted rejection message, the current login methods and your development framework. Don't send passwords, private keys or customer records."
+      },
+      {
+        "type": "paragraph",
+        "text": "That information can help establish whether the next step is a focused authentication repair, an account migration assessment or a broader release-readiness review."
+      },
+      {
+        "type": "paragraph",
+        "text": "If Apple also rejected the app as a web wrapper, read my [guide to Guideline 4.2 rejections](https://www.najmulmyself.com/blog/app-store-rejection-guideline-4-2)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's guidelines and documentation were checked on December 29, 2026."
+      }
+    ]
+  },
+  {
+    "title": "Google Play 16 KB Page Size Error: How to Fix Your Flutter App",
+    "slug": "flutter-16kb-page-size-google-play-fix",
+    "description": "Google Play blocking your Flutter app update? Learn how to identify incompatible native libraries, fix 16 KB alignment, and prepare a compliant Android release.",
+    "category": "Android Release",
+    "coverImage": "/blog-covers/flutter-16kb-page-size-google-play-fix.svg",
+    "publishedAt": "2026-12-29",
+    "readingTime": "6 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Your Flutter app works on your Android phone. The features are ready, the build succeeds, and everything looks fine. Then Google Play Console warns that the app does not support 16 KB memory page sizes."
+      },
+      {
+        "type": "paragraph",
+        "text": "This does not necessarily mean your entire app needs to be rebuilt. In many cases, the problem is an outdated build configuration, a native dependency or a third-party SDK packaged inside your application."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before spending money on a complete rewrite, find out exactly which component is responsible."
+      },
+      {
+        "type": "heading",
+        "text": "When does Google Play require 16 KB support?"
+      },
+      {
+        "type": "paragraph",
+        "text": "As of December 29, 2026, Google's [official Android compatibility guidance](https://developer.android.com/guide/practices/page-sizes) states that apps targeting Android 15 (API 35) or newer need 16 KB compatibility on 64-bit devices. From February 1, 2027, Google Play will block the release of updates that fail this requirement."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is especially important for owners of existing Flutter apps. Even if your current version still works, an incompatible release could prevent you from delivering your next feature or critical bug fix."
+      },
+      {
+        "type": "paragraph",
+        "text": "The requirement does not mean all existing apps will automatically be removed on that date."
+      },
+      {
+        "type": "heading",
+        "text": "What does the 16 KB memory page size error actually mean?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Android uses memory pages to organize how applications access memory. Older Android environments commonly use 4 KB pages, while newer Android devices can use 16 KB pages."
+      },
+      {
+        "type": "paragraph",
+        "text": "Flutter apps contain more than Dart code. A production build also includes the Flutter engine and may include compiled native libraries from packages providing features such as camera access, media playback, image processing or local databases."
+      },
+      {
+        "type": "paragraph",
+        "text": "If one of those libraries is incompatible, the complete app may fail Google's checks, even when your Flutter screens and business logic are working perfectly."
+      },
+      {
+        "type": "paragraph",
+        "text": "You do not need to increase the user's available memory, compress images or reduce the download size to fix this issue."
+      },
+      {
+        "type": "heading",
+        "text": "Step 1: Identify which Android release is affected"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the exact warning in your Google Play Console. Record the affected version code and whether it belongs to production or a testing track."
+      },
+      {
+        "type": "paragraph",
+        "text": "Next, obtain the corresponding release artifact, preferably the Android App Bundle (AAB) that was actually uploaded."
+      },
+      {
+        "type": "paragraph",
+        "text": "A developer should inspect an APK generated from that bundle using [Android Studio's APK Analyzer](https://developer.android.com/studio/debug/apk-analyzer). The goal is to establish which compiled libraries have compatibility issues and identify the Flutter plugins or other SDKs that supplied them."
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not assume that an older warning necessarily applies to every new build. Match the report to the specific release version before changing the project."
+      },
+      {
+        "type": "heading",
+        "text": "Step 2: Determine whether it is a toolchain or dependency problem"
+      },
+      {
+        "type": "paragraph",
+        "text": "Two common categories of problems require different solutions:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Packaging:** The compiled native libraries are placed incorrectly within the installation package.",
+          "**Native binary compatibility:** The compiled libraries themselves were built with incompatible alignment or memory assumptions."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Google recommends modern Android build tooling, including Android Gradle Plugin 8.5.1 or later and Android NDK r28 or later, together with compatible dependencies."
+      },
+      {
+        "type": "paragraph",
+        "text": "Flutter's [3.38 release announcement](https://flutter.dev/blog/whats-new-in-flutter-3-38) confirms that this release changed its default NDK to r28. Updating Flutter may therefore be part of the solution, especially for projects that have not been maintained recently."
+      },
+      {
+        "type": "paragraph",
+        "text": "However, upgrading Flutter does not automatically repair every native binary supplied by a third-party package. Your developer should choose mutually compatible versions of Flutter, Gradle, Java and Android build tools rather than updating every dependency blindly."
+      },
+      {
+        "type": "heading",
+        "text": "Step 3: Fix the smallest responsible component"
+      },
+      {
+        "type": "paragraph",
+        "text": "The scope of work depends on what the initial inspection reveals."
+      },
+      {
+        "type": "table",
+        "header": [
+          "Finding",
+          "Recommended next step"
+        ],
+        "rows": [
+          [
+            "Outdated Android build configuration",
+            "Update the relevant tools and regenerate the release"
+          ],
+          [
+            "Incompatible third-party native library",
+            "Find a compatible SDK or plugin version"
+          ],
+          [
+            "Abandoned Flutter package",
+            "Evaluate a maintained replacement"
+          ],
+          [
+            "Custom native code",
+            "Recompile and address incompatible memory assumptions"
+          ],
+          [
+            "Multiple outdated dependencies",
+            "Plan a controlled upgrade and regression test"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine a Flutter app that supports uploading and editing photos. Inspection reveals that its image-processing plugin includes an incompatible native library. The best solution may be to upgrade that plugin while preserving the existing interface, account system and backend."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is an illustrative example, not a claim about a particular client's app."
+      },
+      {
+        "type": "paragraph",
+        "text": "Avoid removing a library simply because it triggers a warning. If it supports an essential feature, removing it could produce an application that passes a packaging check but fails when customers try to use it."
+      },
+      {
+        "type": "heading",
+        "text": "Step 4: Verify the release before submitting it"
+      },
+      {
+        "type": "paragraph",
+        "text": "Producing a fresh app bundle is only the beginning."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask your developer to confirm the native binary alignment separately from the alignment of the generated APK package. A successful packaging check does not establish that every library behaves correctly when loaded."
+      },
+      {
+        "type": "paragraph",
+        "text": "Test the release in an Android environment actually configured for 16 KB memory pages. Android's [official testing guidance](https://developer.android.com/guide/practices/page-sizes#test) describes the supported emulator and device options. The device should report a page size of 16384 bytes."
+      },
+      {
+        "type": "paragraph",
+        "text": "Then test the features that depend on native integrations:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Fresh installation and app startup.",
+          "Upgrading from the previous public version.",
+          "Login, payments and purchase restoration, if applicable.",
+          "Camera, image processing, file handling and offline storage.",
+          "The same essential workflows on a conventional 4 KB device."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the [Flutter Android release guide](https://docs.flutter.dev/deployment/android) to prepare the signed app bundle and distribute it through an internal testing track. Verify the corresponding release in Play Console before moving it to production."
+      },
+      {
+        "type": "heading",
+        "text": "Do you need to rebuild your entire Flutter app?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Usually, an investigation should come first."
+      },
+      {
+        "type": "paragraph",
+        "text": "A well-maintained project with one outdated plugin may require a limited dependency update. A much older app with several abandoned packages, incompatible build tools or proprietary libraries might require more extensive modernization."
+      },
+      {
+        "type": "paragraph",
+        "text": "If a developer recommends starting from scratch without inspecting your existing repository and release artifact, ask which specific findings justify that recommendation."
+      },
+      {
+        "type": "paragraph",
+        "text": "The priority is to restore release capability while preserving the product your existing customers already use."
+      },
+      {
+        "type": "heading",
+        "text": "What to provide when hiring a developer"
+      },
+      {
+        "type": "paragraph",
+        "text": "To get a useful estimate, prepare:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Your app's public Google Play link.",
+          "A screenshot of the compatibility warning, with sensitive information hidden.",
+          "The affected version code and your current Flutter version, if known.",
+          "Whether the original source code and signing setup are still available.",
+          "The date you hope to release your next update."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not send signing passwords, private keys or production credentials in an initial message."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the original developer is no longer available, read my guide to [taking over an unfinished mobile app](https://www.najmulmyself.com/blog/unfinished-mobile-app-takeover) before handing over access to another developer."
+      },
+      {
+        "type": "heading",
+        "text": "Need help fixing your Flutter app for Google Play?"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your next Android release is blocked by the 16 KB page size warning, I can help identify the incompatible component and assess what needs to change in your existing project."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Contact me about your Flutter app](https://www.najmulmyself.com/#contact). Start with the store link and a redacted screenshot of the warning. We can establish the scope before deciding whether your app needs a small patch, a dependency migration or a broader update."
+      }
+    ]
+  },
+  {
+    "title": "App Store Guideline 2.1 Rejection: How to Fix It",
+    "slug": "app-store-rejection-guideline-2-1",
+    "description": "Rejected under App Store Guideline 2.1? Identify missing review information, broken logins, crashes, unavailable services or purchase issues before resubmitting.",
+    "category": "App Store Launch",
+    "coverImage": "/blog-covers/app-store-rejection-guideline-2-1.svg",
+    "publishedAt": "2026-12-29",
+    "readingTime": "6 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Your iOS app is ready to launch. It works on your developer's phone, the screenshots are uploaded, and you have submitted everything to Apple."
+      },
+      {
+        "type": "paragraph",
+        "text": "Then App Review rejects it under Guideline 2.1."
+      },
+      {
+        "type": "paragraph",
+        "text": "The problem is that this rejection does not always mean the same thing. Sometimes Apple needs more information. Sometimes the reviewer cannot log in. Sometimes the app genuinely fails during review."
+      },
+      {
+        "type": "paragraph",
+        "text": "Understanding which situation applies to your app can save you from paying for unnecessary development work or submitting another build that has the same problem."
+      },
+      {
+        "type": "heading",
+        "text": "What is App Store Guideline 2.1?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) describe Guideline 2.1 as App Completeness. In practical terms, your submission must be ready for review and actual customer use."
+      },
+      {
+        "type": "paragraph",
+        "text": "There are two main parts:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Guideline 2.1(a):** The app and its supporting information must be complete, accessible and stable. Reviewers need to be able to test its features.",
+          "**Guideline 2.1(b):** In-app purchases must be functional and accessible to the reviewer, or their absence must be explained."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Read the full rejection message before deciding whether the app needs another build."
+      },
+      {
+        "type": "heading",
+        "text": "1. Identify what Apple actually rejected"
+      },
+      {
+        "type": "paragraph",
+        "text": "The guideline number alone is not enough to diagnose the problem."
+      },
+      {
+        "type": "table",
+        "header": [
+          "What the reviewer reports",
+          "What to investigate"
+        ],
+        "rows": [
+          [
+            "More information is needed",
+            "Review notes, documentation and supporting evidence"
+          ],
+          [
+            "Unable to sign in",
+            "Credentials, authentication and reviewer account permissions"
+          ],
+          [
+            "App crashes or freezes",
+            "Release build, crash reports and device compatibility"
+          ],
+          [
+            "Content fails to load",
+            "Backend availability, network requests and configuration"
+          ],
+          [
+            "Purchase options cannot be found",
+            "Product configuration, paywall and purchase navigation"
+          ],
+          [
+            "Features or pages are incomplete",
+            "Missing functionality, placeholders and broken links"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Save the reviewer message, screenshots, submitted build number and any device information Apple provides. These are the starting points for a focused investigation."
+      },
+      {
+        "type": "heading",
+        "text": "2. If Apple asks for more information"
+      },
+      {
+        "type": "paragraph",
+        "text": "An information request does not automatically mean your code is broken."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple may need to understand your business model, who the app is for, how a feature works or what external services the app depends on."
+      },
+      {
+        "type": "paragraph",
+        "text": "According to Apple's [complete review guidance](https://developer.apple.com/help/app-review/before-submitting-for-review/complete-review/), developers should provide sufficient context about the app and make relevant supporting material available during review."
+      },
+      {
+        "type": "paragraph",
+        "text": "Prepare specific answers rather than a generic explanation:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Describe the problem your app solves and its intended audience.",
+          "Explain how users access important features and how the business makes money.",
+          "Identify the devices and operating systems used during testing.",
+          "Describe relevant third-party services and any regional differences.",
+          "Attach supporting documentation where Apple requests it."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If the app uses external hardware, consult Apple's instructions for showing the physical device interacting with the app."
+      },
+      {
+        "type": "paragraph",
+        "text": "Address every question separately. Avoid claiming you fixed something that has not been tested."
+      },
+      {
+        "type": "heading",
+        "text": "3. If the reviewer cannot access your app"
+      },
+      {
+        "type": "paragraph",
+        "text": "A login that works for the founder may still fail for someone trying the app for the first time."
+      },
+      {
+        "type": "paragraph",
+        "text": "Check the submitted release with a dedicated reviewer account, ideally on a different physical device. Confirm that credentials remain valid and that the account has the permissions and sample data required to exercise the relevant features."
+      },
+      {
+        "type": "paragraph",
+        "text": "Consider whether a reviewer could be blocked by an invitation, an expired subscription, an additional verification code or an organisation-specific login."
+      },
+      {
+        "type": "paragraph",
+        "text": "Provide dedicated review credentials through App Store Connect, not in public documentation. Do not supply your personal account or expose real customer records."
+      },
+      {
+        "type": "paragraph",
+        "text": "Where legal or security obligations prevent providing a demo account, Apple's Guideline 2.1(a) allows an appropriate demonstration mode with prior approval. It needs to make the app's capabilities available for evaluation, not hide functionality from review."
+      },
+      {
+        "type": "heading",
+        "text": "4. If your app crashes or its server is unavailable"
+      },
+      {
+        "type": "paragraph",
+        "text": "A successful local development build is not proof that the distributed version works."
+      },
+      {
+        "type": "paragraph",
+        "text": "For crash reports, ask your developer to reproduce the issue using the same app version and a comparable device. Testing a fresh installation can reveal problems that are hidden by existing cached data or settings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Check the following:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Can a new user open the app and complete onboarding?",
+          "Does the submitted build connect to the correct backend environment?",
+          "Can users recover from a failed network request?",
+          "Are permission prompts and denied permissions handled correctly?",
+          "Do the core features work on supported devices?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If the underlying service was unavailable during review, restore it and verify the submitted version before responding. If a defect requires a code change, prepare and test a corrected build."
+      },
+      {
+        "type": "paragraph",
+        "text": "For a deeper crash investigation, read [why an iOS app crashes in TestFlight](https://www.najmulmyself.com/blog/ios-app-crashes-testflight)."
+      },
+      {
+        "type": "heading",
+        "text": "5. If Apple cannot review your in-app purchases"
+      },
+      {
+        "type": "paragraph",
+        "text": "A working subscription screen in a developer's environment does not establish that a reviewer can locate or complete a purchase."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask your developer to validate the products configured for this app in App Store Connect, the product identifiers used by the build, the path to the paywall and the appropriate purchase and restore flows."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's [in-app purchase submission instructions](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/) explain how to submit purchases for review."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you use RevenueCat and your subscription options are missing, see [how to investigate empty RevenueCat offerings in TestFlight](https://www.najmulmyself.com/blog/revenuecat-offerings-empty-testflight)."
+      },
+      {
+        "type": "heading",
+        "text": "Should you submit a new build?"
+      },
+      {
+        "type": "paragraph",
+        "text": "That depends on what Apple found."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the issue requires changing the app code, upload a corrected build after testing it. If the rejection concerns metadata alone, Apple states that you may resubmit the existing build after correcting the metadata."
+      },
+      {
+        "type": "paragraph",
+        "text": "For an information request or a server-side correction, explain what you provided or changed, then follow the submission's actual status and available actions in App Store Connect. Simply replying to a message does not necessarily resubmit rejected items."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's guidance on [replying to App Review messages](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/reply-to-app-review-messages/) and [resolving submission issues](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/manage-a-submission-with-unresolved-issues) explains these different paths."
+      },
+      {
+        "type": "heading",
+        "text": "Need help with a Guideline 2.1 rejection?"
+      },
+      {
+        "type": "paragraph",
+        "text": "You do not necessarily need to rebuild your app. Start with identifying what failed during review and establishing the smallest reliable fix."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you need an iOS developer to investigate your existing app, [contact me about your project](https://www.najmulmyself.com/#contact). Include the rejection reason, the affected build and whether the app is already live. Please redact sensitive information and do not send passwords or private signing keys."
+      },
+      {
+        "type": "paragraph",
+        "text": "The goal is a stable, review-ready submission supported by evidence. Apple makes the final approval decision."
+      }
+    ]
+  },
+  {
     "title": "iOS App Crashes in TestFlight but Works in Xcode? What to Check",
     "slug": "ios-app-crashes-testflight",
     "description": "Diagnose an iOS app that crashes in TestFlight but works locally. Follow a practical release-build checklist, collect crash reports, and test the fix before launch.",
