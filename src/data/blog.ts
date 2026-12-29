@@ -1,3 +1,6 @@
+import { HEALTHCARE_POSTS } from "./healthcare-posts";
+import { PLANNING_POSTS } from "./planning-posts";
+import { BUSINESS_POSTS } from "./business-posts";
 // Published posts. Add one entry to publish another article. The blog, page
 // metadata and sitemap use the same list, so there are no duplicate URLs.
 export type ArticleBlock =
@@ -20,6 +23,9 @@ export type BlogPost = {
 };
 
 export const POSTS: BlogPost[] = [
+  ...HEALTHCARE_POSTS,
+  ...PLANNING_POSTS,
+  ...BUSINESS_POSTS,
   {
     "title": "How to Update Your iOS App for Apple's April 2027 SDK Requirements",
     "slug": "update-ios-app-ios-27-sdk-2027",
