@@ -21,6 +21,286 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    "title": "iOS App Crashes in TestFlight but Works in Xcode? What to Check",
+    "slug": "ios-app-crashes-testflight",
+    "description": "Diagnose an iOS app that crashes in TestFlight but works locally. Follow a practical release-build checklist, collect crash reports, and test the fix before launch.",
+    "category": "App Store Launch",
+    "coverImage": "/blog-covers/ios-app-crashes-testflight.svg",
+    "publishedAt": "2026-12-29",
+    "readingTime": "7 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Your iPhone app runs perfectly in the simulator. Then you upload a build to TestFlight, install it on your phone, and the app closes as soon as you open it."
+      },
+      {
+        "type": "paragraph",
+        "text": "It is tempting to upload another build and hope the problem goes away. But a crash in a distributed build is often exposing a difference between the environment you tested and the environment your users actually run."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before changing the code, work out whether this is a crash, an installation failure, a blank screen or a feature that hangs. They need different diagnostic approaches."
+      },
+      {
+        "type": "heading",
+        "text": "Start with the exact symptom"
+      },
+      {
+        "type": "table",
+        "header": [
+          "What happens",
+          "What to collect first"
+        ],
+        "rows": [
+          [
+            "App closes immediately at launch",
+            "Crash report, exact build number, device model and iOS version"
+          ],
+          [
+            "App closes when using a particular feature",
+            "Reproduction steps and the crash report from that action"
+          ],
+          [
+            "App stays open but displays a blank screen",
+            "Device logs, network failures and startup configuration"
+          ],
+          [
+            "TestFlight cannot install the app",
+            "Installation message, device details and build availability"
+          ],
+          [
+            "App works on a fresh install but crashes after an update",
+            "Previous and current build numbers, migration and existing data"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A tester saying \"it doesn't work\" is not enough to identify the cause. Ask them to describe exactly what they were doing, when it happened, and whether the app closed or remained open."
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not ask testers to delete the app before you understand whether existing local data matters. You could lose information needed to reproduce an upgrade-related problem."
+      },
+      {
+        "type": "heading",
+        "text": "Step 1: Find the crash report for the affected build"
+      },
+      {
+        "type": "paragraph",
+        "text": "Open App Store Connect, select the app, and go to TestFlight. Apple's [tester feedback guide](https://developer.apple.com/help/app-store-connect/test-a-beta-version/view-tester-feedback/) explains how to filter feedback by build, device and operating system version. Its [build metrics guide](https://developer.apple.com/help/app-store-connect/test-a-beta-version/view-build-status-and-metrics) also describes the crash count and links to crash feedback."
+      },
+      {
+        "type": "paragraph",
+        "text": "For developers, Xcode's Organizer can provide crash reports from distributed builds. Apple's [diagnostic documentation](https://developer.apple.com/documentation/xcode/diagnosing-issues-using-crash-reports-and-device-logs) describes these reports as well as ways to obtain logs from connected devices."
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep the exact Xcode archive and debug symbols that correspond to the reported build. Symbolication translates raw addresses in crash reports into more useful names of functions and, when available, source locations."
+      },
+      {
+        "type": "paragraph",
+        "text": "A report may not appear immediately or may not be available in the expected view. Device logs and reproduction on the affected hardware can be useful too."
+      },
+      {
+        "type": "heading",
+        "text": "Step 2: Reproduce the actual release configuration"
+      },
+      {
+        "type": "paragraph",
+        "text": "Running from Xcode and running a TestFlight build are not identical experiences. Development builds may use different configuration values, debugging behavior, or optimization settings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple recommends [testing a release build](https://developer.apple.com/documentation/xcode/testing-a-release-build) when investigating bugs that only happen outside development."
+      },
+      {
+        "type": "paragraph",
+        "text": "Here is the comparison I would make:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Confirm the source revision used for the affected TestFlight build.",
+          "Test a Release configuration on a supported physical iPhone, not only the simulator.",
+          "Compare the app's settings, packaged resources and runtime behavior with the distribution build.",
+          "Launch the app normally outside an attached debugger when testing the user experience.",
+          "Reproduce with the same iOS version, account state, permissions and network conditions when practical."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A locally tested Release build is helpful, but it does not guarantee that the distributed build is identical in every way. Retest through TestFlight after the fix."
+      },
+      {
+        "type": "heading",
+        "text": "Step 3: Investigate the likely causes using evidence"
+      },
+      {
+        "type": "subheading",
+        "text": "Missing production configuration"
+      },
+      {
+        "type": "paragraph",
+        "text": "An API endpoint or service configuration might be present in a developer's environment but absent from the release build. If startup assumes a required value always exists, that may result in a crash."
+      },
+      {
+        "type": "paragraph",
+        "text": "Check the build configuration and logs. Do not place private server keys inside the mobile app to get around a missing backend configuration. Handle unavailable configuration gracefully and provide only the public values the app needs."
+      },
+      {
+        "type": "subheading",
+        "text": "Device permissions or capabilities"
+      },
+      {
+        "type": "paragraph",
+        "text": "A crash may occur when the app accesses the camera, microphone, photo library or other protected functionality without the required usage descriptions or correct configuration."
+      },
+      {
+        "type": "paragraph",
+        "text": "Inspect the actual built app and confirm the required permission messages and capabilities are appropriate for the feature. Test both permission granted and permission denied states on a real device."
+      },
+      {
+        "type": "subheading",
+        "text": "Missing bundled assets or dependencies"
+      },
+      {
+        "type": "paragraph",
+        "text": "A resource may exist in your project directory but not be included in the compiled app. Some dependencies behave differently across targets, operating system versions or release settings."
+      },
+      {
+        "type": "paragraph",
+        "text": "Look at the crash report before changing dependencies. Verify the app's packaged resources and the initialization path that fails."
+      },
+      {
+        "type": "subheading",
+        "text": "Unexpected data on existing installations"
+      },
+      {
+        "type": "paragraph",
+        "text": "The app may be starting with user data from an earlier release. A database schema change, new file format or a previously saved setting could cause failures that do not happen in a clean simulator."
+      },
+      {
+        "type": "paragraph",
+        "text": "Test an update from a prior supported version using representative, non-sensitive test data. Preserve real user data and avoid making destructive changes merely to clear the symptom."
+      },
+      {
+        "type": "subheading",
+        "text": "Resource limits and asynchronous behavior"
+      },
+      {
+        "type": "paragraph",
+        "text": "Some issues only appear on slower devices, during startup or under memory pressure. Complex initialization, large images and unexpected task timing can expose problems that a simulator misses."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's [crash report analysis guide](https://developer.apple.com/documentation/xcode/analyzing-a-crash-report) explains how to use information from multiple reports to narrow down affected devices and operating system versions."
+      },
+      {
+        "type": "paragraph",
+        "text": "The point is not to assume one of these causes is responsible. Use the available evidence to select the most likely explanation, test one change, and verify the result."
+      },
+      {
+        "type": "heading",
+        "text": "Step 4: Confirm the fix on the same user journey"
+      },
+      {
+        "type": "paragraph",
+        "text": "Suppose a fictional budgeting app works on a clean simulator but closes when a returning TestFlight tester opens their dashboard. A crash report points to a data migration failure. The developer reproduces the problem with a test database from the previous release, fixes the migration, and confirms that records survive the update."
+      },
+      {
+        "type": "paragraph",
+        "text": "That is a more useful fix than telling all testers to uninstall the app. It addresses the underlying problem and protects the user's data."
+      },
+      {
+        "type": "paragraph",
+        "text": "A meaningful test matrix might include:"
+      },
+      {
+        "type": "table",
+        "header": [
+          "Test",
+          "Expected result"
+        ],
+        "rows": [
+          [
+            "Fresh install",
+            "App launches and the first user flow works"
+          ],
+          [
+            "Update from previous supported build",
+            "Existing user data remains available"
+          ],
+          [
+            "Launch without network",
+            "App handles the unavailable service without crashing"
+          ],
+          [
+            "Permission denied",
+            "Feature fails gracefully or explains how to enable it"
+          ],
+          [
+            "Supported device and iOS versions",
+            "Core functionality works on each selected combination"
+          ],
+          [
+            "New TestFlight build",
+            "Original reproduction steps no longer cause the crash"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Choose the tests that apply to your actual app. Include subscription restoration and entitlement checks if the crash affects a paid feature. If purchases are missing rather than the app crashing, see my guide on [empty RevenueCat offerings in TestFlight](https://www.najmulmyself.com/blog/revenuecat-offerings-empty-testflight)."
+      },
+      {
+        "type": "heading",
+        "text": "What if your original developer is no longer available?"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you cannot access the source code or build configuration, a replacement developer needs to establish what is available first. Start with the repository, affected build number and corresponding archive, store account access, and any backend dependencies."
+      },
+      {
+        "type": "paragraph",
+        "text": "Read my [unfinished mobile app recovery guide](https://www.najmulmyself.com/blog/unfinished-mobile-app-takeover) if you need to recover the project before debugging."
+      },
+      {
+        "type": "heading",
+        "text": "What to send a developer when asking for help"
+      },
+      {
+        "type": "list",
+        "items": [
+          "App name, platform, version and build number.",
+          "Device models and iOS versions where it occurs.",
+          "Exact steps to reproduce and whether the app closes, freezes or shows an error.",
+          "Whether it happens on a fresh installation, an update, or both.",
+          "A relevant crash report or diagnostic log, shared securely with sensitive data removed where appropriate.",
+          "The last version that worked and any changes made since.",
+          "Whether you have authorized source repository and App Store Connect access."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Do not send your Apple password, private API keys or customer records. A new developer should request the minimum necessary access once the work is scoped."
+      },
+      {
+        "type": "heading",
+        "text": "Need to fix your TestFlight build before launch?"
+      },
+      {
+        "type": "paragraph",
+        "text": "I'm Najmul, a mobile app developer with a focus on iOS. If your app works in development but fails on TestFlight, [contact me](https://www.najmulmyself.com/#contact) with the build number, the symptom and any available crash report."
+      },
+      {
+        "type": "paragraph",
+        "text": "The first goal is a reproducible failure and a clear diagnosis. Then the fix can be tested in a new build before submitting the app to the App Store."
+      }
+    ]
+  },
+  {
     "title": "Your App Developer Disappeared? How to Rescue an Unfinished Mobile App",
     "slug": "unfinished-mobile-app-takeover",
     "description": "A practical recovery checklist for founders whose iOS or Android app developer stopped responding. Recover access, audit the existing code, and decide whether to repair or rebuild.",
