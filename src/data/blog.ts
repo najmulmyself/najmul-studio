@@ -20,6 +20,289 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    "slug": "revenuecat-offerings-empty-testflight",
+    "title": "RevenueCat Offerings Empty in TestFlight? How to Fix It",
+    "description": "Your iOS paywall works locally but shows no subscriptions in TestFlight? Follow a practical diagnostic guide for RevenueCat, StoreKit, and App Store Connect.",
+    "category": "App Store Launch",
+    "publishedAt": "2026-12-29",
+    "readingTime": "8 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Your subscription screen looks great in Xcode. The monthly and yearly plans appear, the buttons work, and you upload the app to TestFlight."
+      },
+      {
+        "type": "paragraph",
+        "text": "Then someone installs it on an iPhone and sees an empty paywall."
+      },
+      {
+        "type": "paragraph",
+        "text": "If this happens, don't start redesigning the purchase screen or replacing RevenueCat. First find out which part of the subscription system stopped working. In many cases, the screen is doing exactly what the rest of the system is telling it to do: there are no products available for purchase."
+      },
+      {
+        "type": "paragraph",
+        "text": "Here's the diagnostic process I would follow before resubmitting an iOS subscription app for review."
+      },
+      {
+        "type": "heading",
+        "text": "First, understand where the product comes from"
+      },
+      {
+        "type": "paragraph",
+        "text": "An iOS subscription managed through RevenueCat depends on several connected layers. Apple defines the purchasable subscription. RevenueCat organizes those products for your app and tracks access. Your app displays the products, initiates purchases, and unlocks functionality when the appropriate access is active."
+      },
+      {
+        "type": "paragraph",
+        "text": "[RevenueCat's empty-offering troubleshooting guide](https://www.revenuecat.com/docs/offerings/troubleshooting-offerings) explains why seeing a product configured in RevenueCat doesn't prove the product is available on the device. RevenueCat obtains the configuration, while StoreKit resolves the actual purchasable products."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine a fictional meal-planning app with monthly and yearly premium subscriptions. Its dashboard may list both plans correctly, but if the App Store product identifiers don't match the identifiers its iOS configuration expects, the user may be shown nothing to purchase."
+      },
+      {
+        "type": "paragraph",
+        "text": "That example is illustrative, not a client case study."
+      },
+      {
+        "type": "heading",
+        "text": "Step 1: Identify the actual symptom"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the screen and the SDK logs for the exact TestFlight build that is failing."
+      },
+      {
+        "type": "table",
+        "header": [
+          "Symptom",
+          "First place to investigate"
+        ],
+        "rows": [
+          [
+            "No current offering or packages",
+            "Offering configuration, selected project, availability and SDK setup."
+          ],
+          [
+            "Offering exists but products are absent",
+            "App Store product configuration, StoreKit availability, build identity and environment."
+          ],
+          [
+            "Prices display, but tapping Subscribe fails",
+            "Purchase error, testing environment, product eligibility and transaction flow."
+          ],
+          [
+            "Purchase succeeds but premium remains locked",
+            "Entitlement mapping, customer identity and refresh/access logic."
+          ],
+          [
+            "Simulator works but TestFlight doesn't",
+            "Local StoreKit test configuration versus Apple's sandbox, and the uploaded build configuration."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "These symptoms are diagnostic clues, not automatic diagnoses. Record the actual error and test one change at a time. Changing several product IDs, SDK settings, and customer accounts together makes the original fault harder to identify."
+      },
+      {
+        "type": "heading",
+        "text": "Step 2: Check the App Store product configuration"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before changing app code, open the correct app in App Store Connect. Confirm its bundle identifier matches the iOS app you're distributing and that the subscription records are created under that app."
+      },
+      {
+        "type": "paragraph",
+        "text": "Check these together:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "The monthly and yearly subscription product identifiers match the exact values in the app's RevenueCat configuration, including case and punctuation.",
+          "The subscription's required information, pricing and availability have been configured for the relevant storefronts.",
+          "The business-account setup is complete. Check for pending agreements, tax or banking requirements rather than assuming the dashboard is ready.",
+          "The build you installed is the one you intended to test. A staging bundle identifier or an older build can point at different products."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's access screens and requirements can change, so use the current [In-App Purchases setup documentation](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases) alongside the exact messages in your account."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Do not assume your first subscription must already be publicly approved before you can test it.** Apple provides sandbox testing before release. If you're creating your first products, however, you may need to upload and allow Apple's system to process a build before the products resolve reliably. [RevenueCat's troubleshooting codelab](https://revenuecat.github.io/codelabs/troubleshooting/fetching-offerings/) describes this possibility."
+      },
+      {
+        "type": "heading",
+        "text": "Step 3: Check the RevenueCat project and offering"
+      },
+      {
+        "type": "paragraph",
+        "text": "Now review RevenueCat. Verify that the iOS SDK configuration belongs to the correct app and project, not a test-store, Android, or different environment configuration."
+      },
+      {
+        "type": "paragraph",
+        "text": "The conceptual chain is:"
+      },
+      {
+        "type": "paragraph",
+        "text": "**Apple subscription → RevenueCat product → package in the offering → app's purchase UI → entitlement access**"
+      },
+      {
+        "type": "paragraph",
+        "text": "Make sure the offering shown to the user exists, contains the expected packages and refers to the matching products. If your app selects a specific offering instead of the default, confirm that the selection is intentional and that its packages are available."
+      },
+      {
+        "type": "paragraph",
+        "text": "Separately check that the intended entitlement is attached to the purchasable product. The entitlement governs access after a purchase; it is not a replacement for a valid App Store product."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the product list is empty, don't fix it by hardcoding a price or enabling a button that cannot initiate a valid purchase. Surface an understandable error, retry when appropriate, and investigate the configuration."
+      },
+      {
+        "type": "heading",
+        "text": "Step 4: Test outside of the local StoreKit configuration"
+      },
+      {
+        "type": "paragraph",
+        "text": "A purchase that works using a local StoreKit configuration file in Xcode is a valuable first test. It is not the same as a transaction through Apple's sandbox."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Apple's StoreKit testing overview](https://developer.apple.com/documentation/StoreKit/testing-at-all-stages-of-development-with-xcode-and-the-sandbox) explains distinct testing stages. A local configuration helps check development behavior, while sandbox and TestFlight testing use Apple's test purchase environment."
+      },
+      {
+        "type": "paragraph",
+        "text": "TestFlight purchases do not charge real money. Nevertheless, a real iPhone running the correct beta build is necessary to check how the actual app works with Apple’s storefront and your production-like app configuration."
+      },
+      {
+        "type": "paragraph",
+        "text": "I'd run this small test matrix:"
+      },
+      {
+        "type": "table",
+        "header": [
+          "Test",
+          "Expected result"
+        ],
+        "rows": [
+          [
+            "Fresh beta installation",
+            "Paywall resolves available store products or communicates a recoverable error."
+          ],
+          [
+            "Monthly subscription test",
+            "Purchase completes; correct premium access unlocks."
+          ],
+          [
+            "Yearly subscription test",
+            "Correct package and access are used."
+          ],
+          [
+            "Restore purchase",
+            "Existing purchase can be recovered as designed."
+          ],
+          [
+            "Cancel purchase",
+            "No entitlement is granted merely because the user opened the purchase sheet."
+          ],
+          [
+            "Relaunch and sign back in",
+            "Access is restored for the intended account without granting it to another user."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the [RevenueCat sandbox and TestFlight guide](https://www.revenuecat.com/docs/test-and-launch/sandbox/apple-app-store) for current test-account setup. If you reset test purchases, be certain you're operating on a designated sandbox tester, not a live customer."
+      },
+      {
+        "type": "heading",
+        "text": "Step 5: Verify that paid access actually unlocks"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sometimes the App Store purchase is successful, but the user still sees a paywall."
+      },
+      {
+        "type": "paragraph",
+        "text": "Check the customer's test transaction and entitlement in RevenueCat's dashboard, ensuring the sandbox data is visible. Then compare the test App User ID recorded for that purchase with the identity your app is currently using. Look for incorrect login/logout timing, anonymous identities being handled inconsistently, and logic that reads stale access state."
+      },
+      {
+        "type": "paragraph",
+        "text": "[RevenueCat's purchase and access troubleshooting](https://www.revenuecat.com/docs/revenuecat-support/general-troubleshooting) is a useful starting point for customer-identity and entitlement problems."
+      },
+      {
+        "type": "paragraph",
+        "text": "The implementation should unlock the intended feature only when valid access is confirmed. Do not use a local flag that remains premium forever just because a user once tapped the Subscribe button. Never place private server API keys in a mobile binary or share them in a debugging request."
+      },
+      {
+        "type": "heading",
+        "text": "Step 6: Prepare for App Review, not just a successful test purchase"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before submission, verify that your store product information and your paywall describe the same subscription. The review build must have a functional route to the purchase experience."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple's [guidelines](https://developer.apple.com/app-store/review/guidelines/) cover completeness, payments, subscription disclosures, privacy, and other requirements. For a first in-app purchase or subscription of that type, follow the instructions to include it in an app-version submission: [Submit an In-App Purchase](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/)."
+      },
+      {
+        "type": "paragraph",
+        "text": "If Apple already rejected your app because the reviewer could not load or purchase a subscription, reply with the actual corrective changes and test steps. Do not submit a build that simply hides the broken feature while retaining misleading metadata."
+      },
+      {
+        "type": "heading",
+        "text": "The final launch checklist"
+      },
+      {
+        "type": "checklist",
+        "items": [
+          "Correct bundle ID and RevenueCat iOS SDK configuration.",
+          "Real App Store Connect products are configured and available for testing.",
+          "The same exact IDs appear in RevenueCat and the purchase UI's selected offering.",
+          "Purchase and restore work in an uploaded TestFlight build.",
+          "Both successful and cancelled transactions behave correctly.",
+          "Customer identity and paid entitlement state stay consistent through signing in, out, and reinstalling.",
+          "Required subscription disclosures and applicable store policies are addressed.",
+          "Review notes describe how to reach and test the actual purchase flow."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The list is a starting point. When there is a specific review rejection, use the exact guideline and reviewer feedback rather than treating any generic checklist as a guarantee."
+      },
+      {
+        "type": "heading",
+        "text": "Need help getting your subscription app ready to launch?"
+      },
+      {
+        "type": "paragraph",
+        "text": "I'm Najmul Huda, an independent mobile developer focused on building and shipping iOS apps. If your paywall works in development but fails on TestFlight, share the framework you're using, the actual error, whether the products show on your test device, and the review message if you received one."
+      },
+      {
+        "type": "paragraph",
+        "text": "Please redact personal data and never send passwords, API secrets, signing keys or payment credentials."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Discuss your subscription app](https://www.najmulmyself.com/#contact). We can work out whether the problem is in the store configuration, SDK integration, or your app's access logic before deciding what needs fixing."
+      },
+      {
+        "type": "paragraph",
+        "text": "If your app has a different minimum functionality issue, read my [Guideline 4.2 rejection guide](https://www.najmulmyself.com/blog/app-store-rejection-guideline-4-2)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple makes the final review decision, and no developer can responsibly promise approval."
+      }
+    ]
+  },
+  {
     "slug": "convert-lovable-web-app-to-iphone-app",
     "title": "How to Turn a Lovable Web App Into an iPhone App",
     "description": "Lovable now offers native mobile apps in beta. Compare that route with Capacitor, a custom iOS rebuild, or a web app, and plan your App Store release.",
