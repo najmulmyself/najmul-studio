@@ -43,8 +43,10 @@ function ArticleContent({ blocks }: { blocks: ArticleBlock[] }) {
     {blocks.map((block, i) => {
       switch (block.type) {
         case "heading": return <h2 key={i} className="pt-7 font-display text-[28px] leading-snug font-semibold tracking-tight text-ink first:pt-0"><InlineText text={block.text} /></h2>;
+        case "subheading": return <h3 key={i} className="pt-3 font-display text-[23px] font-semibold tracking-tight text-ink"><InlineText text={block.text} /></h3>;
         case "paragraph": return <p key={i}><InlineText text={block.text} /></p>;
         case "list": return <ul key={i} className="list-disc space-y-2 pl-6">{block.items.map((item, j) => <li key={j}><InlineText text={item} /></li>)}</ul>;
+        case "ordered": return <ol key={i} className="list-decimal space-y-2 pl-6">{block.items.map((item, j) => <li key={j}><InlineText text={item} /></li>)}</ol>;
         case "checklist": return <ul key={i} className="space-y-3 rounded-2xl border border-line bg-white p-5">{block.items.map((item, j) => <li key={j} className="flex gap-3"><span aria-hidden="true" className="mt-[6px] h-4 w-4 shrink-0 rounded-[4px] border border-muted" /><span><InlineText text={item} /></span></li>)}</ul>;
         case "quote": return <blockquote key={i} className="space-y-3 rounded-r-2xl border-l-4 border-accent bg-chip p-5 text-[17px]">{block.paragraphs.map((paragraph, j) => <p key={j}><InlineText text={paragraph} /></p>)}</blockquote>;
         case "table": return <div key={i} className="overflow-x-auto rounded-2xl border border-line bg-white" tabIndex={0} role="region" aria-label="Comparison table">

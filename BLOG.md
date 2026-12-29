@@ -1,6 +1,6 @@
 # Portfolio blog
 
-The blog lives at `/blog`. Add a post to the `POSTS` array in `src/data/blog.ts` with a unique URL-safe slug, title, description, category, publication date (YYYY-MM-DD), estimated reading time and article sections. Optional bullet points and a source link are supported. For richer articles, use the optional typed `blocks` field (`heading`, `paragraph`, `list`, `checklist`, `table`, or `quote`); supply an empty `sections` array. Inline bold and HTTP(S) links are supported on those blocks. Keep editorial notes and draft frontmatter out of published content. The index, article routes and sitemap automatically use that list.
+The blog lives at `/blog`. Add a post to the `POSTS` array in `src/data/blog.ts` with a unique URL-safe slug, title, description, category, publication date (YYYY-MM-DD), estimated reading time and article sections. Optional bullet points and a source link are supported. For richer articles, use the optional typed `blocks` field (`heading`, `subheading`, `paragraph`, `list`, `ordered`, `checklist`, `table`, or `quote`); supply an empty `sections` array. Inline bold and HTTP(S) links are supported on those blocks. Keep editorial notes and draft frontmatter out of published content. The index, article routes and sitemap automatically use that list.
 
 Before merging a new article:
 

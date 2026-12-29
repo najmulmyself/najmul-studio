@@ -1,8 +1,8 @@
 // Published posts. Add one entry to publish another article. The blog, page
 // metadata and sitemap use the same list, so there are no duplicate URLs.
 export type ArticleBlock =
-  | { type: "heading" | "paragraph"; text: string }
-  | { type: "list" | "checklist"; items: string[] }
+  | { type: "heading" | "subheading" | "paragraph"; text: string }
+  | { type: "list" | "ordered" | "checklist"; items: string[] }
   | { type: "table"; header: string[]; rows: string[][] }
   | { type: "quote"; paragraphs: string[] };
 
@@ -19,6 +19,241 @@ export type BlogPost = {
 };
 
 export const POSTS: BlogPost[] = [
+  {
+    "slug": "convert-lovable-web-app-to-iphone-app",
+    "title": "How to Turn a Lovable Web App Into an iPhone App",
+    "description": "Lovable now offers native mobile apps in beta. Compare that route with Capacitor, a custom iOS rebuild, or a web app, and plan your App Store release.",
+    "category": "App Store Launch",
+    "publishedAt": "2026-12-29",
+    "readingTime": "8 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "You built a working product in Lovable. Customers can sign in, use its features, and access it from their phones. Now you want them to download it from the App Store."
+      },
+      {
+        "type": "paragraph",
+        "text": "The good news is that you may no longer need to start over. But there is an important recent change: on December 17, 2026, [Lovable launched native mobile app creation in beta](https://lovable.dev/blog/native-mobile-apps-in-lovable). Many older articles that describe Lovable as a web-only app builder are now out of date."
+      },
+      {
+        "type": "paragraph",
+        "text": "For an existing web product, there are still several sensible ways forward. The right route depends on the code you already have, the mobile experience you want, and who will be responsible for maintaining it after launch."
+      },
+      {
+        "type": "heading",
+        "text": "The four options at a glance"
+      },
+      {
+        "type": "table",
+        "header": [
+          "Route",
+          "Best for",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "Lovable mobile beta",
+            "A compatible Lovable project with a suitable shared backend",
+            "Build separate mobile interfaces inside Lovable and use its release workflow."
+          ],
+          [
+            "Capacitor",
+            "An existing client-side web app with useful, reusable features",
+            "Package compiled web assets inside an iOS app and integrate native capabilities where appropriate."
+          ],
+          [
+            "Custom mobile development",
+            "A product requiring extensive native design, integrations, or independent control",
+            "Build the mobile interface in SwiftUI, Flutter, or React Native while reusing suitable backend logic and APIs."
+          ],
+          [
+            "Keep it as a web app",
+            "A product that works well in mobile browsers and does not need store distribution",
+            "Improve the mobile web experience and, when appropriate, make it installable on the Home Screen."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "I would not choose an approach simply because it produces an installable app fastest. I would choose the one that lets your business keep serving its existing users, ship a useful iPhone experience, and manage updates without an expensive emergency later."
+      },
+      {
+        "type": "heading",
+        "text": "Option 1: Use Lovable’s new native mobile beta"
+      },
+      {
+        "type": "paragraph",
+        "text": "Lovable's [current mobile-app documentation](https://docs.lovable.dev/features/mobile-apps) describes a mobile build path using Expo and React Native. It can create a new mobile project or extend a compatible existing project, sharing accounts and data with the website. The mobile interface is not just the website shown in a browser."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Check your project type before you start.** Adding this mobile functionality to an existing site requires the newer TanStack Start stack. Older React/Vite projects need a separate upgrade to use this route, and that operation uses credits."
+      },
+      {
+        "type": "paragraph",
+        "text": "For an existing project, I would:"
+      },
+      {
+        "type": "ordered",
+        "items": [
+          "Identify the current framework, backend, account system and live users.",
+          "Back up the code and verify that recovery procedures are available.",
+          "Define the mobile-specific workflow and identify must-have features.",
+          "Ask Lovable to build the mobile version only after confirming compatibility and the consequences.",
+          "Test on a real phone, not just in a preview."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Lovable currently adds mobile apps from the main project, not a draft, and documents that this addition cannot be reversed in place. Test changes safely; do not delete real records or run destructive database changes to make a demo look clean."
+      },
+      {
+        "type": "paragraph",
+        "text": "The beta is a promising option, but not the same as a production launch. If your requirements include a feature that the beta cannot support, a different architecture may be the better answer."
+      },
+      {
+        "type": "subheading",
+        "text": "How does publishing work in the beta?"
+      },
+      {
+        "type": "paragraph",
+        "text": "According to [Lovable’s App Store publishing instructions](https://docs.lovable.dev/features/mobile-apps-app-store), it can build, sign and upload the app to your Apple Developer account. You still need an appropriate Apple Developer Program membership, an App Store Connect record, required store information and review submission."
+      },
+      {
+        "type": "paragraph",
+        "text": "An uploaded build can then be installed through TestFlight. **A functioning TestFlight build is not approval for public App Store distribution.** Apple reviews the submitted app and makes the final decision."
+      },
+      {
+        "type": "paragraph",
+        "text": "There is an operational detail many founders overlook: where the website provides the app's backend, the mobile build depends on that published backend. Plan web and mobile updates so existing mobile installations keep working. Test with designated test data rather than making unplanned changes to real customer records."
+      },
+      {
+        "type": "heading",
+        "text": "Option 2: Convert the web app with Capacitor"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you prefer to keep an existing web interface rather than create a separate mobile one, [Capacitor](https://capacitorjs.com/docs/getting-started) can be a practical option. It bundles an appropriate web application inside a mobile container and allows it to communicate with native platform functionality."
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with a review of the exported code. Lovable provides [Git synchronization](https://docs.lovable.dev/integrations/github) so you can retain and work on your project outside its editor."
+      },
+      {
+        "type": "paragraph",
+        "text": "A suitable web project typically needs a working build output containing an HTML entry point and static client assets. The important qualification is that **not every Lovable project produces that kind of output**. A server-rendered TanStack Start project may require architectural changes to separate the client from server functions. Treat that as a technical task, not a configuration trick."
+      },
+      {
+        "type": "paragraph",
+        "text": "A representative existing static Vite app could follow this sequence (illustrative, not tested on an actual Lovable project for this article):"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Create a working branch; verify the existing web build and its output directory.",
+          "Install a compatible version of Capacitor core, CLI and iOS platform packages; initialize the app with the bundle identifier you intend to keep.",
+          "Confirm the configured web output directory matches the actual compiled asset folder.",
+          "Add the iOS target, generate the web build, synchronize it, and open the native project in Xcode.",
+          "Configure required capabilities and permissions, then test the core workflow on an iPhone."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The official [Capacitor workflow documentation](https://capacitorjs.com/docs/basics/workflow) explains how the compiled assets and native projects fit together. [Codemagic's Lovable conversion guide](https://docs.codemagic.io/yaml-quick-start/building-a-lovable-app/) covers another approach using cloud builds for suitable client-side projects."
+      },
+      {
+        "type": "paragraph",
+        "text": "Don't expose a private backend service key or other server-only credential inside the mobile app. An installed application can be inspected. Keep privileged actions on the server with appropriate authorization."
+      },
+      {
+        "type": "heading",
+        "text": "Option 3: Keep the backend, rebuild the mobile interface"
+      },
+      {
+        "type": "paragraph",
+        "text": "Suppose your Lovable web app helps customers book classes, but your mobile roadmap also requires reliable offline access, complex local state, or deep iPhone integrations."
+      },
+      {
+        "type": "paragraph",
+        "text": "Rather than trying to make every web screen feel native, I may recommend building just the mobile experience separately. Where the backend has suitable APIs and permissions, you can often retain the existing accounts, records, and business rules."
+      },
+      {
+        "type": "paragraph",
+        "text": "SwiftUI is worth evaluating for an iPhone-first product that depends heavily on Apple's ecosystem. An existing Flutter or React Native codebase may make sense where both mobile platforms matter and a shared implementation is valuable."
+      },
+      {
+        "type": "paragraph",
+        "text": "The objective is not to rewrite everything. The objective is to make the experience useful and maintainable."
+      },
+      {
+        "type": "heading",
+        "text": "Example: a class-booking web app"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine a yoga studio uses Lovable to run its booking website. Members need to find available classes, reserve a spot, view their bookings, and cancel according to the studio's rules."
+      },
+      {
+        "type": "paragraph",
+        "text": "A mobile application should preserve that workflow, including the same account and availability data. If it adds a notification about an upcoming class, the notification needs to be tied to actual bookings and user preferences. If the device has no internet connection, show a clear state rather than pretend a booking was confirmed."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is an example of how I would scope the problem, not a case study or a claim that one feature makes an app eligible for approval."
+      },
+      {
+        "type": "heading",
+        "text": "Before you submit: the mobile launch checklist"
+      },
+      {
+        "type": "checklist",
+        "items": [
+          "Your Apple Developer account belongs to your business or authorized owner.",
+          "The repository, backend, and release process are accessible to the owner.",
+          "Sign-in, account recovery, session persistence, and account deletion work where applicable.",
+          "The main workflow has been tested on real devices using safe test records.",
+          "Native permissions and privacy disclosures match what the app actually does.",
+          "Digital features and subscriptions follow applicable store purchase rules.",
+          "Store screenshots, description, support, privacy, and reviewer instructions are accurate.",
+          "The app provides genuine mobile utility rather than being a thin website wrapper.",
+          "You know how to maintain web/backend compatibility and publish the next mobile update."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you are unsure about the minimum-functionality requirement, read my [Guide to App Store Guideline 4.2 rejections](https://www.najmulmyself.com/blog/app-store-rejection-guideline-4-2) and always consult [Apple's current App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)."
+      },
+      {
+        "type": "heading",
+        "text": "Do you still need an app developer?"
+      },
+      {
+        "type": "paragraph",
+        "text": "You may not. If Lovable's beta supports what your product needs and the release process works, complete it yourself."
+      },
+      {
+        "type": "paragraph",
+        "text": "But if you have an older project, a live backend that you cannot risk breaking, complicated sign-in or subscriptions, a rejected App Store submission, or requirements outside the mobile builder's capabilities, a scoped technical review can save unnecessary rework."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Already built something in Lovable and unsure how to get it onto an iPhone?**"
+      },
+      {
+        "type": "paragraph",
+        "text": "I'm Najmul Huda, an independent iOS and mobile app developer. Share your existing project link, the primary flow you want users to complete, the framework if known, and the problem blocking your launch. Please don't send passwords, production API keys or private customer data."
+      },
+      {
+        "type": "paragraph",
+        "text": "[Discuss your mobile app](https://www.najmulmyself.com/#contact). I'll help you decide between the existing Lovable mobile route, a conversion, a focused rebuild, or staying on the web before you commit to development."
+      },
+      {
+        "type": "paragraph",
+        "text": "No developer can guarantee Apple's review outcome."
+      }
+    ]
+  },
   {
     "slug": "app-store-rejection-guideline-4-2",
     "title": "App Store Rejected Under Guideline 4.2? How to Fix It",
