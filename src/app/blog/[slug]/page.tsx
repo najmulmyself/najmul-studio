@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { POSTS, getPost, blogDate, type ArticleBlock } from "@/data/blog";
+import { POSTS, getPost, blogDate, categorySlug, type ArticleBlock } from "@/data/blog";
 import { SITE } from "@/data/site";
 import { ArrowUpRight, Eyebrow } from "@/components/ui";
 
@@ -75,7 +75,7 @@ export default async function ArticlePage({ params }: Props) {
       <Link href="/blog" className="text-sm font-semibold text-accent hover:underline">← All articles</Link>
       <article className="mt-10">
         <header>
-          <Eyebrow>{post.category}</Eyebrow>
+          <Eyebrow><Link href={`/blog/category/${categorySlug(post.category)}`} className="hover:underline">{post.category}</Link></Eyebrow>
           <h1 className="mt-4 font-display text-[clamp(36px,5vw,60px)] leading-[1.06] font-semibold tracking-[-0.04em]">{post.title}</h1>
           <p className="mt-5 text-xl leading-relaxed text-ink-soft">{post.description}</p>
           <p className="mt-6 border-b border-line pb-8 text-sm text-muted">By {SITE.name} · <time dateTime={post.publishedAt}>{blogDate(post.publishedAt)}</time> · {post.readingTime}</p>
@@ -103,3 +103,4 @@ export default async function ArticlePage({ params }: Props) {
     </main>
   );
 }
+

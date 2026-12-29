@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { POSTS, blogDate } from "@/data/blog";
+import { POSTS, BLOG_CATEGORIES, getCategoryPosts } from "@/data/blog";
+import { BlogCards } from "@/components/blog-cards";
 import { SITE } from "@/data/site";
 import { ArrowUpRight, Container, Eyebrow } from "@/components/ui";
 
-const title = "App development blog | Najmul Huda";
-const description = "Practical iOS and Android app development advice, real project case studies, and launch decisions for founders building their next mobile app.";
+const title = "Blog | Najmul Huda";
+const description = "Practical articles about mobile app development, product launches and technology for founders.";
 
 export const metadata: Metadata = {
   title,
@@ -25,6 +25,17 @@ export default function BlogPage() {
           Building apps<span className="text-accent">.</span><br /><span className="font-normal text-quiet">Lessons from shipping.</span>
         </h1>
         <p className="mt-6 max-w-[620px] text-[19px] leading-relaxed text-ink-soft">Practical answers for people planning an iOS or Android app, from the first idea to the store release.</p>
+        <nav aria-label="Blog categories" className="mt-8 flex flex-wrap gap-3">
+          <span className="rounded-full border border-accent bg-chip px-4 py-2 text-sm font-semibold text-accent" aria-current="page">All articles</span>
+          {BLOG_CATEGORIES.map((category) => {
+            const count = getCategoryPosts(category.slug).length;
+            return count > 0 ? (
+              <Link key={category.slug} href={`/blog/category/${category.slug}`} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold hover:border-accent hover:text-accent">{category.name} <span className="text-muted">({count})</span></Link>
+            ) : (
+              <span key={category.slug} className="rounded-full border border-line px-4 py-2 text-sm text-muted">{category.name} <span className="text-xs">· Coming soon</span></span>
+            );
+          })}
+        </nav>
       </Container>
       <section className="border-t border-line pb-20">
         <Container className="pt-10">
@@ -32,26 +43,7 @@ export default function BlogPage() {
             <h2 className="font-display text-3xl font-semibold tracking-tight">Latest articles</h2>
             <span className="text-sm text-muted">{POSTS.length} {POSTS.length === 1 ? "article" : "articles"}</span>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            {POSTS.map((post) => (
-              <article key={post.slug} className="group flex flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-sm transition hover:border-accent/30">
-                <Link href={`/blog/${post.slug}`} aria-label={post.title} tabIndex={-1} className="block overflow-hidden border-b border-line">
-                  <Image src={post.coverImage ?? "/blog-covers/generic.svg"} alt="" width={800} height={450} unoptimized className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none" />
-                </Link>
-                <div className="flex flex-1 flex-col p-7 md:p-9">
-                <p className="text-xs font-semibold tracking-widest text-accent uppercase">{post.category}</p>
-                <h3 className="mt-4 font-display text-[30px] leading-tight font-semibold tracking-tight">
-                  <Link href={`/blog/${post.slug}`} className="group-hover:text-accent">{post.title}</Link>
-                </h3>
-                <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">{post.description}</p>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-7 text-sm text-muted">
-                  <span><time dateTime={post.publishedAt}>{blogDate(post.publishedAt)}</time> · {post.readingTime}</span>
-                  <Link href={`/blog/${post.slug}`} className="flex items-center gap-1 font-semibold text-accent">Read article <ArrowUpRight /></Link>
-                </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <BlogCards posts={POSTS} />
           <div className="mt-12 rounded-[28px] border border-line bg-chip p-7 md:p-10">
             <h2 className="font-display text-3xl font-semibold tracking-tight">Have an app in mind?</h2>
             <p className="mt-3 max-w-[520px] text-ink-soft">Tell me what you want to build and I can help you find the right starting point.</p>
@@ -62,3 +54,4 @@ export default function BlogPage() {
     </main>
   );
 }
+

@@ -15,6 +15,7 @@ export type BlogPost = {
   title: string;
   description: string;
   category: string;
+  topic?: string;
   publishedAt: string;
   readingTime: string;
   sections: { title: string; paragraphs: string[]; points?: string[] }[];
@@ -22,7 +23,7 @@ export type BlogPost = {
   source?: { label: string; href: string };
 };
 
-export const POSTS: BlogPost[] = [
+const MOBILE_POSTS: BlogPost[] = [
   ...HEALTHCARE_POSTS,
   ...PLANNING_POSTS,
   ...BUSINESS_POSTS,
@@ -2909,6 +2910,40 @@ export const POSTS: BlogPost[] = [
     source: { label: "DLS Pro on Google Play (published features and download milestone)", href: "https://play.google.com/store/apps/details?id=com.sakib.dreamkit" },
   },
 ];
+
+// Primary categories are independent of editorial topics and article URLs.
+export const BLOG_CATEGORIES = [
+  {
+    slug: "mobile-app-development",
+    name: "Mobile App Development",
+    description: "Practical iOS and Android development guides, app launch advice, pricing and troubleshooting for founders.",
+  },
+  {
+    slug: "ai-automation",
+    name: "AI Automation",
+    description: "Practical guides to using AI and automated workflows in business.",
+  },
+] as const;
+
+const AI_AUTOMATION_POSTS: BlogPost[] = [];
+
+export const POSTS: BlogPost[] = [
+  ...MOBILE_POSTS.map((post): BlogPost => ({ ...post, topic: post.category, category: "Mobile App Development" })),
+  ...AI_AUTOMATION_POSTS.map((post): BlogPost => ({ ...post, topic: post.category, category: "AI Automation" })),
+];
+
+export function getCategory(slug: string) {
+  return BLOG_CATEGORIES.find((category) => category.slug === slug);
+}
+
+export function categorySlug(name: string) {
+  return BLOG_CATEGORIES.find((category) => category.name === name)?.slug;
+}
+
+export function getCategoryPosts(slug: string) {
+  const category = getCategory(slug);
+  return category ? POSTS.filter((post) => post.category === category.name) : [];
+}
 
 export function getPost(slug: string) {
   return POSTS.find((post) => post.slug === slug);
