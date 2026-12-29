@@ -8,6 +8,7 @@ export type ArticleBlock =
 
 export type BlogPost = {
   slug: string;
+  coverImage?: string;
   title: string;
   description: string;
   category: string;
@@ -20,7 +21,261 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    "title": "How Much Does an iOS MVP Cost? A Practical Budget Guide for Founders",
+    "slug": "ios-mvp-development-cost",
+    coverImage: "/blog-covers/ios-mvp-development-cost.svg",
+    "description": "Estimate the cost of building your first iPhone app with three scope-based budget examples, a launch checklist, and the questions to ask before hiring a developer.",
+    "category": "App Development",
+    "publishedAt": "2026-12-29",
+    "readingTime": "7 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "If you're planning your first iPhone app, you probably want a number before you start hiring. A useful estimate starts with what the app needs to do, not the number of screens."
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, a simple calculator that works offline is a very different project from an app with accounts, cloud sync, subscriptions and AI-generated content. Both might have five screens. The second has substantially more work behind those screens."
+      },
+      {
+        "type": "paragraph",
+        "text": "Below is a way to estimate an iOS minimum viable product (MVP) without committing to a large build before you know whether people want it."
+      },
+      {
+        "type": "heading",
+        "text": "What should an iOS MVP include?"
+      },
+      {
+        "type": "paragraph",
+        "text": "An MVP is the smallest usable version of your product that lets real users complete its main task and gives you evidence about whether to build further."
+      },
+      {
+        "type": "paragraph",
+        "text": "A first version of a receipt tracker might let someone add a receipt, categorize it and review their spending. Team sharing, bank connections, tax exports and AI categorization can wait until you understand which features people actually need."
+      },
+      {
+        "type": "paragraph",
+        "text": "An MVP still needs to work reliably. A public App Store release must meet Apple's [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/). Cutting unnecessary features is sensible; cutting essential functionality, privacy or testing is not."
+      },
+      {
+        "type": "heading",
+        "text": "Example iOS MVP development budgets"
+      },
+      {
+        "type": "paragraph",
+        "text": "The following examples use an assumed developer rate of $40 per hour solely to demonstrate the calculation. The hour ranges are illustrative planning assumptions, not measured market averages, estimates for your particular project, or my service prices. Design quality, existing code, integration complexity and the developer's actual rate can change the total."
+      },
+      {
+        "type": "table",
+        "header": [
+          "Type of MVP",
+          "Example scope",
+          "Example hours",
+          "Budget at $40/hour"
+        ],
+        "rows": [
+          [
+            "Offline utility",
+            "One core workflow, local storage, basic settings, release preparation",
+            "40–80",
+            "$1,600–$3,200"
+          ],
+          [
+            "Connected app",
+            "Authentication, cloud data, one main workflow, basic error handling and testing",
+            "100–180",
+            "$4,000–$7,200"
+          ],
+          [
+            "Subscription product",
+            "Connected app plus purchase flow, entitlement checks, restore purchases and payment testing",
+            "160–260",
+            "$6,400–$10,400"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "These figures cover example development work including basic implementation, testing and release preparation. They do not automatically include bespoke branding, extensive design research, a separate Android version, third-party usage fees, taxes, or ongoing support."
+      },
+      {
+        "type": "paragraph",
+        "text": "A reusable formula is:"
+      },
+      {
+        "type": "paragraph",
+        "text": "**Estimated development budget = scoped hours × agreed hourly rate.**"
+      },
+      {
+        "type": "paragraph",
+        "text": "For instance, 120 hours at $40 per hour is $4,800. Setting aside a separate 20% contingency for uncertainty adds $960, producing a planning total of $5,760 before external fees. The contingency is optional, not a vendor charge."
+      },
+      {
+        "type": "paragraph",
+        "text": "If a developer gives you a fixed price instead, ask for the scope, deliverables, revision limits and exclusions in writing."
+      },
+      {
+        "type": "heading",
+        "text": "Five things that change the cost"
+      },
+      {
+        "type": "subheading",
+        "text": "1. Local data versus a backend"
+      },
+      {
+        "type": "paragraph",
+        "text": "An offline app can sometimes use device storage without a server. If users need to share data between devices, log in, recover their accounts or collaborate, you need a reliable data and authentication architecture. Budget for permissions, error states, security and account deletion when applicable."
+      },
+      {
+        "type": "subheading",
+        "text": "2. Subscriptions and in-app purchases"
+      },
+      {
+        "type": "paragraph",
+        "text": "A paywall is only one part of monetization. Purchases, cancellations, renewals, restoring access and handling unavailable products need testing. Services such as RevenueCat can simplify entitlement management, but they do not eliminate App Store configuration or device testing."
+      },
+      {
+        "type": "paragraph",
+        "text": "For a concrete example of a common launch problem, see my guide on [RevenueCat offerings in TestFlight](https://www.najmulmyself.com/blog/revenuecat-offerings-empty-testflight)."
+      },
+      {
+        "type": "subheading",
+        "text": "3. External APIs and AI features"
+      },
+      {
+        "type": "paragraph",
+        "text": "Connecting an API can be quick; making it safe, predictable and affordable takes additional work. Decide what happens when the service is unavailable, usage limits are exceeded or output is incorrect. Confirm per-request costs, data handling and whether a secure backend is necessary before including AI in your first version."
+      },
+      {
+        "type": "subheading",
+        "text": "4. Existing designs or code"
+      },
+      {
+        "type": "paragraph",
+        "text": "A tested Figma design and documented backend can reduce discovery work. AI-generated prototypes can also be useful starting points, but a mobile release still requires reviewing the code, native behavior, performance and App Store compliance. If you're starting from a web prototype, read my [Lovable-to-iPhone conversion guide](https://www.najmulmyself.com/blog/convert-lovable-web-app-to-iphone-app)."
+      },
+      {
+        "type": "subheading",
+        "text": "5. One platform or two"
+      },
+      {
+        "type": "paragraph",
+        "text": "If early customers mainly use iPhones, launching on iOS first may reduce initial scope. SwiftUI can be a good fit for an iOS-first product; Flutter or React Native may be worth evaluating if Android is a genuine requirement. Shared code does not remove the platform-specific work involved in permissions, payment integration, testing and store submissions."
+      },
+      {
+        "type": "heading",
+        "text": "What costs continue after launch?"
+      },
+      {
+        "type": "table",
+        "header": [
+          "Expense",
+          "How to budget"
+        ],
+        "rows": [
+          [
+            "Apple Developer Program",
+            "$99 per membership year in USD, or local equivalent where available"
+          ],
+          [
+            "Backend and storage",
+            "Estimate usage, quotas, backup needs and paid service tiers"
+          ],
+          [
+            "Third-party APIs",
+            "Calculate expected requests or minutes per active user"
+          ],
+          [
+            "Digital purchases",
+            "Check the Apple commission and applicable regional terms"
+          ],
+          [
+            "Maintenance",
+            "Agree on bug fixes, operating system updates and new feature work"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Apple publishes its [membership fee](https://developer.apple.com/help/account/membership/program-enrollment) and [Small Business Program eligibility](https://developer.apple.com/app-store/small-business-program/). Eligible enrolled developers can receive a 15% commission rate on qualifying paid apps and in-app purchases. Other arrangements can differ, so confirm the terms for your product and region."
+      },
+      {
+        "type": "paragraph",
+        "text": "A backend may initially be inexpensive. For instance, [Firebase's pricing documentation](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) describes both a no-cost Spark tier with limits and a usage-based Blaze tier. The exact bill depends on what services you use. Don't assume a zero-dollar backend will remain free once you have users."
+      },
+      {
+        "type": "heading",
+        "text": "How to keep your first app within budget"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Choose one audience and one task that the app must do well.",
+          "Decide which features are required for the first release and which can wait.",
+          "Test the workflow manually or with a clickable prototype before building.",
+          "Avoid accounts, sync and subscriptions unless they are necessary for the core experience.",
+          "Use established platform features or integrations where they are appropriate.",
+          "Ask for a TestFlight milestone so you can evaluate the experience on a real iPhone.",
+          "Keep a separate launch and maintenance budget."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "One important distinction: TestFlight is for testing, while public App Store availability requires review. If you plan to publish a thin web wrapper, check my [App Store guideline 4.2 guide](https://www.najmulmyself.com/blog/app-store-rejection-guideline-4-2) before budgeting around that approach."
+      },
+      {
+        "type": "heading",
+        "text": "A checklist to send your developer"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before asking for an estimate, put these details in a one-page brief:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Who will use the app and what problem are they trying to solve?",
+          "What are the three essential actions a user must complete?",
+          "Do users need accounts, sharing, cloud sync or offline access?",
+          "Will the app be free, paid, or subscription-based?",
+          "Do you already have designs, a website, a backend or existing source code?",
+          "Are there external APIs, device features or privacy-sensitive data involved?",
+          "Do you need iOS only, or iOS and Android?",
+          "Is your target an internal TestFlight pilot or a public App Store launch?",
+          "What is your target budget and desired launch timing?",
+          "Who will own the code, developer accounts, backend and maintenance after delivery?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For each essential feature, write a simple acceptance test. Instead of saying \"add login,\" explain the sign-in method, password recovery needs, what a signed-in user can access and how an account can be deleted when required. This makes a quote much easier to compare with another developer's quote."
+      },
+      {
+        "type": "heading",
+        "text": "Is it possible to build an iOS MVP for less than $1,000?"
+      },
+      {
+        "type": "paragraph",
+        "text": "It can be possible to fund a tightly scoped prototype, a small feature, or a simple utility within that budget. A full custom app with accounts, cloud storage and subscriptions is a different proposition. If your budget is limited, start by separating what is needed to validate the idea from what is needed for a complete public release."
+      },
+      {
+        "type": "heading",
+        "text": "Planning your first iOS app?"
+      },
+      {
+        "type": "paragraph",
+        "text": "I'm Najmul, a mobile app developer focused on iOS, with experience building for Android as well. If you already have an idea, a design or a prototype, [get in touch](https://www.najmulmyself.com/#contact) to discuss the core features and what a first version would involve."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bring your brief, budget and target launch date. A useful estimate should tell you what you can build now, what can wait, and what might affect the cost."
+      }
+    ]
+  },
+  {
     "slug": "revenuecat-offerings-empty-testflight",
+    coverImage: "/blog-covers/revenuecat-offerings-empty-testflight.svg",
     "title": "RevenueCat Offerings Empty in TestFlight? How to Fix It",
     "description": "Your iOS paywall works locally but shows no subscriptions in TestFlight? Follow a practical diagnostic guide for RevenueCat, StoreKit, and App Store Connect.",
     "category": "App Store Launch",
@@ -304,6 +559,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     "slug": "convert-lovable-web-app-to-iphone-app",
+    coverImage: "/blog-covers/convert-lovable-web-app-to-iphone-app.svg",
     "title": "How to Turn a Lovable Web App Into an iPhone App",
     "description": "Lovable now offers native mobile apps in beta. Compare that route with Capacitor, a custom iOS rebuild, or a web app, and plan your App Store release.",
     "category": "App Store Launch",
@@ -539,6 +795,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     "slug": "app-store-rejection-guideline-4-2",
+    coverImage: "/blog-covers/app-store-rejection-guideline-4-2.svg",
     "title": "App Store Rejected Under Guideline 4.2? How to Fix It",
     "description": "Apple rejected your app for minimum functionality? Learn how to identify the issue, add genuine mobile value, test the fix, and resubmit.",
     "category": "App Store Launch",
@@ -781,6 +1038,7 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: "building-a-dls-kit-app",
+    coverImage: "/blog-covers/building-a-dls-kit-app.svg",
     title: "Building a DLS kit app: what goes into a football companion",
     description: "A practical look at DLS Pro, football kit libraries, player tools and what founders should plan before commissioning a companion app.",
     category: "App development · Case study",
