@@ -373,9 +373,10 @@ function Contact() {
           <span>
             © {new Date().getFullYear()} {SITE.name}
           </span>
-          <Link href="/privacy" className="hover:text-ink">
-            Privacy
-          </Link>
+          <div className="flex gap-5">
+            <Link href="/blog" className="hover:text-ink">Blog</Link>
+            <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+          </div>
         </Container>
       </footer>
     </Section>

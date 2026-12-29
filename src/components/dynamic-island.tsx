@@ -41,6 +41,13 @@ const LINKS: { label: string; hint: string; href: string; tint: string; icon: Re
     icon: <path d="M4 6h16M4 12h10M4 18h6" />,
   },
   {
+    label: "Blog",
+    hint: "App development notes",
+    href: "/blog",
+    tint: "#475569",
+    icon: <path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3Zm4 4h8m-8 4h8m-8 4h5" />,
+  },
+  {
     label: "FAQ",
     hint: "Before you ask",
     href: "#faq",

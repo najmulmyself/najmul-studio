@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { POSTS, getPost, blogDate } from "@/data/blog";
+import { SITE } from "@/data/site";
+import { ArrowUpRight, Eyebrow } from "@/components/ui";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return POSTS.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return { title: "Article not found", robots: { index: false } };
+  const title = `${post.title} | ${SITE.name}`;
+  const url = `/blog/${post.slug}`;
+  return {
+    title,
+    description: post.description,
+    alternates: { canonical: url },
+    openGraph: { title, description: post.description, url, siteName: SITE.name, type: "article", publishedTime: post.publishedAt, authors: [SITE.name] },
+    twitter: { card: "summary_large_image", title, description: post.description },
+  };
+}
+
+export default async function ArticlePage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+  const url = `${SITE.url}/blog/${post.slug}`;
+  const schema = {
+    "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title,
+    description: post.description, url, mainEntityOfPage: url, datePublished: post.publishedAt,
+    author: { "@type": "Person", name: SITE.name, url: SITE.url },
+  };
+  return (
+    <main className="mx-auto max-w-[860px] px-6 py-12 md:px-10 md:py-20">
+      <Link href="/blog" className="text-sm font-semibold text-accent hover:underline">← All articles</Link>
+      <article className="mt-10">
+        <header>
+          <Eyebrow>{post.category}</Eyebrow>
+          <h1 className="mt-4 font-display text-[clamp(36px,5vw,60px)] leading-[1.06] font-semibold tracking-[-0.04em]">{post.title}</h1>
+          <p className="mt-5 text-xl leading-relaxed text-ink-soft">{post.description}</p>
+          <p className="mt-6 border-b border-line pb-8 text-sm text-muted">By {SITE.name} · <time dateTime={post.publishedAt}>{blogDate(post.publishedAt)}</time> · {post.readingTime}</p>
+        </header>
+        <div className="space-y-10 py-9 text-[18px] leading-[1.75] text-ink-soft">
+          {post.sections.map((section) => (
+            <section key={section.title}>
+              <h2 className="font-display text-[28px] leading-snug font-semibold tracking-tight text-ink">{section.title}</h2>
+              {section.paragraphs.map((p) => <p key={p} className="mt-4">{p}</p>)}
+              {section.points && <ul className="mt-4 list-disc space-y-2 pl-6">{section.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+            </section>
+          ))}
+          {post.source && <p className="border-t border-line pt-5 text-sm">Source: <a href={post.source.href} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">{post.source.label}</a>.</p>}
+        </div>
+        <aside className="rounded-[28px] border border-line bg-chip p-6 md:p-8">
+          <h2 className="font-display text-3xl font-semibold tracking-tight">Let’s talk about your app.</h2>
+          <p className="mt-3 text-ink-soft">Share your idea, target platform and timeline. I’ll help you scope the next step.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/#contact" data-track="Blog article: Contact" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-white hover:bg-accent-hover">Start a project <ArrowUpRight /></Link>
+            <Link href="/#work" className="rounded-full border border-line bg-white px-5 py-3 font-medium">See my apps</Link>
+          </div>
+        </aside>
+      </article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+    </main>
+  );
+}
