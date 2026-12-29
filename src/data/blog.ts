@@ -21,6 +21,303 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
+    "title": "Your App Developer Disappeared? How to Rescue an Unfinished Mobile App",
+    "slug": "unfinished-mobile-app-takeover",
+    "description": "A practical recovery checklist for founders whose iOS or Android app developer stopped responding. Recover access, audit the existing code, and decide whether to repair or rebuild.",
+    "category": "App Development",
+    "coverImage": "/blog-covers/unfinished-mobile-app-takeover.svg",
+    "publishedAt": "2026-12-29",
+    "readingTime": "8 min read",
+    "sections": [],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "You've paid for a mobile app. You may even have a working demo on your phone. But development has stalled, the original developer isn't responding, and you don't know whether someone else can finish the project."
+      },
+      {
+        "type": "paragraph",
+        "text": "The first thing I'd do is establish what you actually control. A functioning demo does not necessarily mean you have the source code, the infrastructure, or the ability to publish an update. Recovering those pieces is usually more important than immediately hiring another developer to rewrite everything."
+      },
+      {
+        "type": "paragraph",
+        "text": "Here is a practical way to work through the problem."
+      },
+      {
+        "type": "heading",
+        "text": "Step 1: Work out what you still have"
+      },
+      {
+        "type": "paragraph",
+        "text": "Gather your existing project materials before making changes:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "A link to the GitHub, GitLab or Bitbucket repository, or a copy of the source code.",
+          "Figma files, screenshots, specifications and the list of agreed features.",
+          "The current TestFlight invitation, Google Play listing, or latest Android build.",
+          "Your Apple Developer Program and Google Play Console access, if applicable.",
+          "Backend service names, project identifiers, database backups and hosting information.",
+          "In-app purchase and subscription service details, payment providers and analytics accounts.",
+          "Existing correspondence, delivery agreements and any documentation explaining how to build and deploy the app."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep this material in a secure workspace. Do not email passwords, signing keys, recovery codes, production API keys or customer data to a prospective developer."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the original developer is still reachable, request a handover of the missing assets and authorized access. A professional developer can help you identify precisely what is needed."
+      },
+      {
+        "type": "heading",
+        "text": "Step 2: Identify who owns the important accounts"
+      },
+      {
+        "type": "paragraph",
+        "text": "A mobile app can depend on several separate systems. Being able to install it does not prove you control them."
+      },
+      {
+        "type": "table",
+        "header": [
+          "Asset",
+          "What you need to establish",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "Source repository",
+            "Who owns it? Is the current code present?",
+            "A replacement developer needs the code and permission to use it."
+          ],
+          [
+            "Apple Developer / App Store Connect",
+            "Who is the Account Holder? Can you access the app record?",
+            "Determines your ability to release or transfer an iOS app."
+          ],
+          [
+            "Google Play Console",
+            "Who owns the developer account and app?",
+            "Determines whether an existing Android listing can be maintained."
+          ],
+          [
+            "Backend and database",
+            "Which account owns production services? Are backups available?",
+            "Protects customer data and keeps the app working."
+          ],
+          [
+            "Domain and related services",
+            "Who controls DNS, email, support, analytics and subscriptions?",
+            "Avoids unexpected disruptions and lost revenue."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Access and ownership are different. You might have an invitation to a repository but not be its owner. You might be able to see an App Store listing without having the necessary release permissions."
+      },
+      {
+        "type": "paragraph",
+        "text": "If there is an ownership or contractual dispute, establish your rights before moving or reusing the assets. Ask appropriate legal or platform support for help if authorization is unclear."
+      },
+      {
+        "type": "heading",
+        "text": "Step 3: Find out whether the existing app can be built"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask the new developer to reproduce the current app in an isolated development environment before making extensive modifications."
+      },
+      {
+        "type": "paragraph",
+        "text": "The handover audit should answer these questions:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Does the project compile from the supplied repository?",
+          "Are the iOS and Android dependencies documented and recoverable?",
+          "Can a test build be installed on a real device?",
+          "Do authentication, navigation and the main user workflow work?",
+          "Are the backend connections and configuration available without exposing production credentials?",
+          "Are there known crashes, outdated libraries, missing assets or broken integrations?",
+          "Which features are incomplete, and which already work?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The first milestone should be a reproducible build and a documented list of blockers. For an already published app, also identify the source revision corresponding to the live release."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the only thing you have is an IPA or APK, recovering a maintainable original project from that file is not a dependable substitute for obtaining source code. A rebuild may be required. Do not assume the previous code can be copied or reconstructed from a compiled app without the necessary authorization."
+      },
+      {
+        "type": "heading",
+        "text": "Step 4: Preserve the existing App Store and Google Play apps"
+      },
+      {
+        "type": "subheading",
+        "text": "iOS: check the developer account"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your app is already in an App Store Connect account that you control, a new developer may be able to join your team with the appropriate permissions. Apple explains how to [assign users and roles](https://developer.apple.com/help/app-store-connect/manage-your-team/add-and-edit-users). You do not need to share your Apple Account password."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the original developer's organization controls the listing, an official transfer may be needed. Apple's [app transfer overview](https://developer.apple.com/help/app-store-connect/transfer-an-app/overview-of-app-transfer) explains that eligible transfers preserve the app's Bundle ID. The source code is a separate handover, and not every app is eligible for transfer at every stage. Review the [transfer criteria](https://developer.apple.com/help/app-store-connect/transfer-an-app/app-transfer-criteria) and involve the current Account Holder when required."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the previous Account Holder is unreachable, contact Apple Developer Support to establish your options. Do not assume that a transfer can be initiated on their behalf."
+      },
+      {
+        "type": "subheading",
+        "text": "Android: check Play Console and signing"
+      },
+      {
+        "type": "paragraph",
+        "text": "For Android, find the existing package name, Google Play account and app signing setup. Google documents its [app transfer process](https://support.google.com/googleplay/android-developer/answer/6230247?hl=en), including conditions for account eligibility and actions involving integrated services."
+      },
+      {
+        "type": "paragraph",
+        "text": "An existing app signed and distributed through Google Play needs a compatible update process. If Google manages the app signing key, the upload key is a separate concern. Have your developer review the actual signing configuration before rotating or replacing anything."
+      },
+      {
+        "type": "paragraph",
+        "text": "Creating a brand-new store listing instead of preserving an eligible existing one can mean starting over with a different app identity and losing continuity for installed users."
+      },
+      {
+        "type": "heading",
+        "text": "Step 5: Decide whether to repair, refactor or rebuild"
+      },
+      {
+        "type": "paragraph",
+        "text": "Once the existing project is understood, there are usually three paths."
+      },
+      {
+        "type": "table",
+        "header": [
+          "Approach",
+          "When it makes sense",
+          "What to confirm"
+        ],
+        "rows": [
+          [
+            "Repair and complete",
+            "The app builds and most important features work.",
+            "A defined list of unfinished work and bugs."
+          ],
+          [
+            "Refactor selected modules",
+            "The foundation works, but particular areas are unreliable.",
+            "A limited technical scope and regression tests."
+          ],
+          [
+            "Rebuild",
+            "Source or essential dependencies cannot be recovered, or the existing foundation cannot be maintained safely.",
+            "A new scope, migration plan, cost and store continuity options."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For example, imagine a fictional appointment-booking app. The current UI is usable, and customers can browse available appointments, but the booking request fails because the backend configuration is missing. Replacing the entire app before investigating that integration could waste time and money."
+      },
+      {
+        "type": "paragraph",
+        "text": "On the other hand, if no usable code or backend can be recovered, a carefully scoped rebuild may be the more reliable choice."
+      },
+      {
+        "type": "paragraph",
+        "text": "The decision should depend on evidence from the audit, not merely whether the original code was written in Swift, Flutter, React Native or another framework."
+      },
+      {
+        "type": "heading",
+        "text": "Step 6: Set a small first milestone"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before committing to finish the entire product, agree on a bounded recovery milestone:"
+      },
+      {
+        "type": "ordered",
+        "items": [
+          "Confirm the project access and inventory.",
+          "Run a build and document the current behavior.",
+          "Identify the highest-risk blockers and any store-account dependency.",
+          "Propose the smallest deliverable that moves the project forward.",
+          "Agree on the cost and acceptance tests for that deliverable."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "For an iOS app, this might be a working TestFlight build that can complete one of the app's most important user journeys. For an Android app, it might be a signed test build using the appropriate test environment and existing app identity where feasible."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the app is already serving customers, protect the live version. Back up data, use separate test environments, and plan a reviewed release and rollback strategy. Rotate credentials and revoke unnecessary access through authorized account owners after confirming that doing so will not interrupt essential production services."
+      },
+      {
+        "type": "heading",
+        "text": "What should you expect to pay?"
+      },
+      {
+        "type": "paragraph",
+        "text": "An unfinished app is difficult to price accurately before an audit. Two projects that appear 80% complete can have entirely different technical risks."
+      },
+      {
+        "type": "paragraph",
+        "text": "A useful estimate separates the diagnostic work, any access-recovery dependencies, remaining feature development, testing and release preparation. If a repair is feasible, you should not have to pay for a complete rebuild just because a new developer prefers a different framework."
+      },
+      {
+        "type": "paragraph",
+        "text": "Use my [iOS MVP cost guide](https://www.najmulmyself.com/blog/ios-mvp-development-cost) to understand how scope and hours affect a budget. For an existing app with a broken subscription screen, my [RevenueCat troubleshooting guide](https://www.najmulmyself.com/blog/revenuecat-offerings-empty-testflight) covers one common launch blocker."
+      },
+      {
+        "type": "heading",
+        "text": "Before hiring a replacement developer"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask them to explain:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "What they can assess from your current materials.",
+          "Whether they recommend recovery, targeted repair or a rebuild, and why.",
+          "Which credentials or permissions are actually needed.",
+          "What the first milestone will deliver and how you can verify it.",
+          "How the code, build instructions and service accounts will remain under your control.",
+          "How they will handle existing users, subscriptions and data during a release."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Avoid giving an unfamiliar developer full administrative access before there is a legitimate need. Start with the least access necessary and use separate accounts wherever possible."
+      },
+      {
+        "type": "heading",
+        "text": "Need help finishing your existing app?"
+      },
+      {
+        "type": "paragraph",
+        "text": "I'm Najmul, a mobile app developer focused on iOS who also works on Android apps. If your project is stuck, you can [contact me](https://www.najmulmyself.com/#contact) with your app's current status, what you can access, the features you still need and your target timeline."
+      },
+      {
+        "type": "paragraph",
+        "text": "You do not need to send passwords or private keys to start the conversation."
+      },
+      {
+        "type": "paragraph",
+        "text": "The goal is to understand what can be saved, identify a realistic next step, and give your project a clear path toward a usable release."
+      }
+    ]
+  },
+  {
     "title": "How Much Does an iOS MVP Cost? A Practical Budget Guide for Founders",
     "slug": "ios-mvp-development-cost",
     coverImage: "/blog-covers/ios-mvp-development-cost.svg",
@@ -1101,3 +1398,4 @@ export function getPost(slug: string) {
 export function blogDate(date: string) {
   return new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(date + "T00:00:00Z"));
 }
+
